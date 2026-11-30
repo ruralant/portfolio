@@ -7,12 +7,16 @@
     <title>Content Manager · Antonio Rossi</title>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <!--
-      Sveltia CMS v0.166.1, vendored (no CDN dependency at runtime).
-      To upgrade: download the new bundle and replace sveltia-cms.js, e.g.
-        curl -sL -o static/admin/sveltia-cms.js https://unpkg.com/@sveltia/cms@<version>/dist/sveltia-cms.js
+      Sveltia CMS v5.1.0, vendored. The script loads its optional chunks (local repository,
+      mobile sign-in QR code, …) from chunks/ beside it, falling back to UNPKG, so keep both
+      in sync. It is not an ES module: a type="module" tag hides its URL and logs a warning.
+      To upgrade, from the repository root:
+        tmp=$(mktemp -d) && (cd "$tmp" && npm pack @sveltia/cms@<version> && tar -xzf ./*.tgz)
+        cp "$tmp/package/dist/sveltia-cms.js" static/admin/
+        rsync -a --delete --exclude='*.map' "$tmp/package/dist/chunks/" static/admin/chunks/
       then update the version in this comment.
     -->
-    <script src="/admin/sveltia-cms.js" type="module"></script>
+    <script src="/admin/sveltia-cms.js"></script>
   </head>
   <body></body>
 </html>

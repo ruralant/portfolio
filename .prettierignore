@@ -16,6 +16,7 @@ yarn.lock
 
 # Vendored Sveltia CMS bundle
 static/admin/sveltia-cms.js
+static/admin/chunks
 
 # mdsvex documents are PFM, where *x* is strong; Prettier's markdown parser rewrites it as _x_
 src/blog/*.md

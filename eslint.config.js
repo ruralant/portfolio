@@ -64,6 +64,7 @@ export default ts.config(
       ".netlify/",
       ".fallow/",
       "static/admin/sveltia-cms.js",
+      "static/admin/chunks/",
       "test-results/",
       "playwright-report/",
       "blob-report/",
