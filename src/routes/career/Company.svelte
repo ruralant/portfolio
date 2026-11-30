@@ -33,10 +33,11 @@
       <span class="text-muted">at</span>
       <!-- company.url is an external link from data, so it is not resolvable as an internal route -->
       <!-- eslint-disable svelte/no-navigation-without-resolve -->
-      <a class="link" href={company.url} target="_blank" rel="noopener noreferrer"
-        >{company.name}<span aria-hidden="true" class="text-muted font-sans text-xl">&nbsp;↗</span
-        ><span class="sr-only"> (opens in a new tab)</span></a
-      >
+      <a class="link" href={company.url} target="_blank" rel="noopener noreferrer">
+        {company.name}<span aria-hidden="true" class="text-muted font-sans text-xl">
+          &nbsp;↗
+        </span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
       <!-- eslint-enable svelte/no-navigation-without-resolve -->
     </h2>
 

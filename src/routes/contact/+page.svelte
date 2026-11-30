@@ -32,8 +32,10 @@
     href="https://www.linkedin.com/in/antoniorossii/"
     target="_blank"
     rel="noopener noreferrer"
-    class="link text-ink">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a
+    class="link text-ink"
   >
+    LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+  </a>
   too.
 </PageHeader>
 

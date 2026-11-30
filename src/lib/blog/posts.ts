@@ -7,6 +7,8 @@ export async function getPosts(): Promise<PostMetadata[]> {
   const posts = Object.values(modules)
     .map((post) => post.metadata)
     .filter((post) => post?.published)
+    // mdsvex keeps frontmatter dates as written; the JSON API and RSS have always served timestamps
+    .map((post) => ({ ...post, date: new Date(post.date).toISOString() }))
     .sort((post, next) => Date.parse(next.date) - Date.parse(post.date));
 
   return posts;

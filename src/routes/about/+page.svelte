@@ -48,9 +48,9 @@
       aria-hidden="true"
       class="md3:w-full bg-surface border-line text-ink @container flex aspect-square w-48 items-center justify-center rounded border font-serif"
     >
-      <span class="text-[60cqw] leading-none tracking-[-0.03em]"
-        >A<em class="text-accent">R</em></span
-      >
+      <span class="text-[60cqw] leading-none tracking-[-0.03em]">
+        A<em class="text-accent">R</em>
+      </span>
     </div>
   </div>
 
@@ -68,10 +68,9 @@
       I strongly believe in the importance of creating software that is environmentally responsible,
       and I am committed to incorporating eco-friendly practices into my work whenever possible. By
       focusing on reducing energy consumption, minimising waste, and using sustainable resources,
-      <span class="text-ink"
-        >I strive to create software that is efficient, cost-effective and environmentally
-        conscious.</span
-      >
+      <span class="text-ink">
+        I strive to create software that is efficient, cost-effective and environmentally conscious.
+      </span>
     </p>
 
     <p>

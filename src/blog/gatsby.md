@@ -9,7 +9,7 @@ published: false
 slug: gatsby
 subtitle: This is the post description used on the post lists as a preview of the content.
 tags: [react, front end]
-layout: development
+template: development
 ---
 
 ## Introduction

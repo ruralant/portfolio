@@ -24,9 +24,9 @@ export default defineConfig(({ mode }) => {
     plugins: [
       tailwindcss(),
       enhancedImages(),
+      mdsvex(mdsvexConfig),
       sveltekit({
-        extensions: [".svelte", ...mdsvexConfig.extensions],
-        preprocess: [vitePreprocess(), mdsvex(mdsvexConfig)],
+        preprocess: [vitePreprocess()],
         adapter: adapter(),
         prerender: { crawl: true, entries: ["*"] }
       })

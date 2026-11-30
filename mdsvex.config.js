@@ -1,38 +1,30 @@
-import path from "path";
-import { escapeSvelte } from "mdsvex";
 import Prism from "prismjs";
 import loadLanguages from "prismjs/components/index.js";
 
-// mdsvex's built-in highlighter bundles an old Prism core but loads grammars from the installed
-// prismjs, and the newer javascript grammar throws against it. Load everything from one Prism.
-/**
- * @param {string} code
- * @param {string | null | undefined} lang
- */
-function highlighter(code, lang) {
-  const language = lang?.toLowerCase() || "plaintext";
+// Prism rather than mdsvex's default twinkleplop, so code blocks keep the `language-*` and token
+// classes that the theme-token styles in tailwind.css target.
+/** @type {import("mdsvex").Highlighter} */
+function highlight(code, { lang, inline }) {
+  if (inline) return null;
+  const language = lang.toLowerCase() || "plaintext";
   if (!Prism.languages[language]) loadLanguages([language]);
   const grammar = Prism.languages[language] ?? Prism.languages.plaintext;
-  const html = escapeSvelte(Prism.highlight(code, grammar, language));
-  return `<pre class="language-${language}">{@html \`<code class="language-${language}">${html}</code>\`}</pre>`;
+  const html = Prism.highlight(code, grammar, language);
+  return `<pre class="language-${language}"><code class="language-${language}">${html}</code></pre>`;
 }
 
 /** @satisfies {import("mdsvex").MdsvexOptions} */
 const config = {
   extensions: [".svelte.md", ".md", ".svx"],
-  smartypants: {
-    dashes: "oldschool"
+  smart_punctuation: true,
+  templates: {
+    development: "#lib/layouts/Post.svelte",
+    now: "#lib/layouts/Now.svelte",
+    colophon: "#lib/layouts/Colophon.svelte"
   },
-  layout: {
-    development: path.resolve("src/lib/layouts/Post.svelte"),
-    now: path.resolve("src/lib/layouts/Now.svelte"),
-    colophon: path.resolve("src/lib/layouts/Colophon.svelte")
-  },
-  highlight: {
-    highlighter
-  },
-  remarkPlugins: [],
-  rehypePlugins: []
+  highlight,
+  // Markdown image urls stay as written, as they did in 0.x, instead of being imported
+  import_images: false
 };
 
 export default config;

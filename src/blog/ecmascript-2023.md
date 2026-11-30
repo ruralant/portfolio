@@ -6,7 +6,7 @@ category: javascript
 tags: [javascript, ecma, ecmascript]
 published: true
 date: 2023-07-22
-layout: development
+template: development
 ---
 
 <script>

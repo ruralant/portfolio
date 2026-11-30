@@ -6,7 +6,7 @@ category: javascript
 tags: [javascript]
 published: true
 date: 2023-04-16
-layout: development
+template: development
 ---
 
 <script>
@@ -23,7 +23,7 @@ layout: development
 
 Cloning an object in JavaScript is a common task that developers encounter while working with complex data structures. Cloning an object refers to creating a new object with the same properties and values as the original object.
 
-There are different ways to clone an object in JavaScript, and each method has its own advantages and disadvantages. In this article, we will explore the concepts of **shallow copy** and **deep copy** and how they are implemented in JavaScript.
+There are different ways to clone an object in JavaScript, and each method has its own advantages and disadvantages. In this article, we will explore the concepts of *shallow copy* and *deep copy* and how they are implemented in JavaScript.
 
 ### Shallow Copy
 

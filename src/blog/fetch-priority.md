@@ -6,7 +6,7 @@ category: frontend
 tags: [fetch priority, lcp, core web vitals]
 published: true
 date: 2023-12-27
-layout: development
+template: development
 ---
 
 <script>
@@ -44,7 +44,7 @@ The browser need to do the following:
 
 Because images are expensive to display, the browser waits until it really needs to display the image before it does the aforementioned steps.
 
-If you go to the browser network tab and you reload the page, you will probably see that the first image is set to **_high_** priority.
+If you go to the browser network tab and you reload the page, you will probably see that the first image is set to *_high_* priority.
 
 <Image
   src={priorityHigh}
@@ -52,7 +52,7 @@ If you go to the browser network tab and you reload the page, you will probably 
   loading="lazy"
 />
 
-However, it you toggle to the **_Slow 3G_** network in the Throttling dropdown, you will see that, at first, the image is set in **_low_** priority. And after a few milliseconds, the priority is changed to **_high_** as the browser realizes that the image is in the viewport (if you can't see this because it happens too fast, you can tick the **_Big request row_** checkbox).
+However, it you toggle to the *_Slow 3G_* network in the Throttling dropdown, you will see that, at first, the image is set in *_low_* priority. And after a few milliseconds, the priority is changed to *_high_* as the browser realizes that the image is in the viewport (if you can't see this because it happens too fast, you can tick the *_Big request row_* checkbox).
 
 <Image
   src={priorityLowHigh}
@@ -90,9 +90,9 @@ If you decide to add the `fetchpriority` attribute to an element, make sure you 
 
 The two attributes do similar but different things.
 
-The `loading` attribute (that could be set to `lazy` o `eager`) is about **WHEN** to fetch the resource. It tells the browser to **not** load the element at all, until it's visible on the screen (actually, almost visible). It's a great way to make the most of the user's bandwidth and not to waste it loading elements that the user do not see on the screen.
+The `loading` attribute (that could be set to `lazy` o `eager`) is about *WHEN* to fetch the resource. It tells the browser to *not* load the element at all, until it's visible on the screen (actually, almost visible). It's a great way to make the most of the user's bandwidth and not to waste it loading elements that the user do not see on the screen.
 
-The `fetchpriority` attribute (that could be set to `high`, `low` or `auto`) is about **HOW** to fetch the resource. It tells the browser how important is the resource when it starts to fetch it. This means that do not stop the browser to load the element during the busy period that is the first few milliseconds of the loading page.
+The `fetchpriority` attribute (that could be set to `high`, `low` or `auto`) is about *HOW* to fetch the resource. It tells the browser how important is the resource when it starts to fetch it. This means that do not stop the browser to load the element during the busy period that is the first few milliseconds of the loading page.
 
 So, you won't have `loading="lazy"` and `fetchpriority="high"` together.
 

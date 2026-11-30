@@ -6,7 +6,7 @@ category: programming
 tags: [typescript]
 published: false
 date: 2022-04-11
-layout: development
+template: development
 ---
 
 <script>
@@ -74,7 +74,7 @@ type Value = never & string;
 // never
 ```
 
-There are several advance cases and one example could be **partially disallow structural typing**
+There are several advance cases and one example could be *partially disallow structural typing*
 
 ```ts
 type A = {

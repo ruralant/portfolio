@@ -6,7 +6,7 @@ category: dev ops
 tags: [aws, lambda]
 published: true
 date: 2023-01-12
-layout: development
+template: development
 ---
 
 <script>

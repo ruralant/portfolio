@@ -6,7 +6,7 @@ category: programming
 tags: [typescript, types, interface, basics]
 published: true
 date: 2023-11-04
-layout: development
+template: development
 ---
 
 <script>

@@ -2,7 +2,7 @@
 title: Colophon
 subtitle: A designer-y word for "how it's made"
 lastUpdated: "October 2026"
-layout: colophon
+template: colophon
 ---
 
 This site is designed, built and maintained by me. It's a small, deliberately
@@ -18,19 +18,19 @@ same way I do — incrementally, and with intention.
 
 ## Technology
 
-- **Framework**: [SvelteKit 3](https://svelte.dev/docs/kit) with [Svelte 5](https://svelte.dev) and its runes, written in [TypeScript](https://www.typescriptlang.org).
-- **Content**: written in Markdown and processed with [mdsvex](https://mdsvex.pngwn.io), so posts and pages like this one are just files.
-- **Images**: optimised at build time with [`@sveltejs/enhanced-img`](https://svelte.dev/docs/kit/images) into AVIF and WebP, in several widths sized to the column they sit in.
-- **Code highlighting**: [Prism](https://prismjs.com) with the One Dark theme.
-- **Hosting**: deployed on [Netlify](https://www.netlify.com).
-- **Tooling**: [Vite](https://vite.dev), [ESLint](https://eslint.org) and [Prettier](https://prettier.io) keep the codebase tidy.
-- **Testing**: end-to-end tests with [Playwright](https://playwright.dev).
+- *Framework*: [SvelteKit 3](https://svelte.dev/docs/kit) with [Svelte 5](https://svelte.dev) and its runes, written in [TypeScript](https://www.typescriptlang.org).
+- *Content*: written in Markdown and processed with [mdsvex](https://mdsvex.pngwn.io), so posts and pages like this one are just files.
+- *Images*: optimised at build time with [`@sveltejs/enhanced-img`](https://svelte.dev/docs/kit/images) into AVIF and WebP, in several widths sized to the column they sit in.
+- *Code highlighting*: [Prism](https://prismjs.com) with the One Dark theme.
+- *Hosting*: deployed on [Netlify](https://www.netlify.com).
+- *Tooling*: [Vite](https://vite.dev), [ESLint](https://eslint.org) and [Prettier](https://prettier.io) keep the codebase tidy.
+- *Testing*: end-to-end tests with [Playwright](https://playwright.dev).
 
 ## Typography
 
-- **Display**: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), a condensed,
+- *Display*: [Instrument Serif](https://fonts.google.com/specimen/Instrument+Serif), a condensed,
   editorial serif for titles and headings, with its italic for the odd accent.
-- **Text**: [Geist](https://fonts.google.com/specimen/Geist), a clean sans-serif for everything you
+- *Text*: [Geist](https://fonts.google.com/specimen/Geist), a clean sans-serif for everything you
   read.
 
 Both are self-hosted as subsetted `woff2` files, about 53 KB for all three, so there's no
@@ -39,11 +39,11 @@ local fallback resized to match its metrics, so the text doesn't jump when the w
 
 ## Design
 
-- **Styling**: [Tailwind CSS](https://tailwindcss.com) v4 with the typography plugin.
-- **Colour**: warm paper and ink, hairline rules instead of shadows, and a single terracotta accent
+- *Styling*: [Tailwind CSS](https://tailwindcss.com) v4 with the typography plugin.
+- *Colour*: warm paper and ink, hairline rules instead of shadows, and a single terracotta accent
   borrowed from the lit windows of the solarpunk house on the home page, in both light and dark
   modes.
-- **Illustration**: the solarpunk house on the home page is drawn by a small script that models the
+- *Illustration*: the solarpunk house on the home page is drawn by a small script that models the
   island in 3D and projects it to a flat SVG. Day and night share one cached file, and the moving
   parts animate only position and opacity, which are cheap for the browser to draw.
 - The aim is calm, readable, and out of the way of the words.

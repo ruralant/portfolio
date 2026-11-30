@@ -6,7 +6,7 @@ category: programming
 tags: [typescript]
 published: false
 date: 2022-04-11
-layout: development
+template: development
 ---
 
 <script>

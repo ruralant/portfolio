@@ -6,7 +6,7 @@ category: programming
 tags: [typescript]
 published: true
 date: 2022-05-04
-layout: development
+template: development
 ---
 
 <script>
@@ -21,7 +21,7 @@ layout: development
   feedImage={true}
 />
 
-Sometimes, when you write code in a typed language, you have to work with values that are unknown to you at the time you write the code. When that happen, you can use `any` and `unknown` and you can use **type guards** to maintain control of what types your code can handle.
+Sometimes, when you write code in a typed language, you have to work with values that are unknown to you at the time you write the code. When that happen, you can use `any` and `unknown` and you can use *type guards* to maintain control of what types your code can handle.
 
 ### Any
 

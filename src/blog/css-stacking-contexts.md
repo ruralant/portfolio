@@ -6,7 +6,7 @@ category: css
 tags: [css, z-index, insolation, stacking contexts]
 published: true
 date: 2023-01-18
-layout: development
+template: development
 ---
 
 <script>
@@ -44,7 +44,7 @@ You start to build this UI, you code the three cards displaying the different pr
 
 All works fine, until you scroll to the top. Once the three cards reach the navigation bar, the cards two cards on the sides slide underneath the navbar, but the card in the middle slides above the navbar (we have all been there, in a way or another).
 
-This happen because the the entire page is one massive **stacking context** and in the past a `z-index` slightly lower than what we added to the card was set for the navigation bar.
+This happen because the the entire page is one massive *stacking context* and in the past a `z-index` slightly lower than what we added to the card was set for the navigation bar.
 
 What a mess, right?
 

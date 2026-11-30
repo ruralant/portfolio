@@ -32,8 +32,8 @@
           rel="noopener noreferrer"
         >
           LinkedIn<span aria-hidden="true" class="text-accent">&nbsp;↗</span><span class="sr-only">
-            (opens in a new tab)</span
-          >
+            (opens in a new tab)
+          </span>
         </a>
         <a class="link text-ink text-[0.9375rem]" href={resolve("rss.xml")}>RSS</a>
       </div>
