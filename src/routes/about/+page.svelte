@@ -14,12 +14,15 @@
     { name: "Angular", start: "2017-01-01", end: "2019-12-30" },
     { name: "Google Cloud", start: "2016-11-1", end: "2022-04-01" },
     { name: "React Native", start: "2019-11-30", end: "2022-04-01" },
-    { name: "Redux", start: "2019-11-30", end: "2022-04-01" },
+    { name: "Redux", start: "2019-11-30" },
     { name: "Next.js", start: "2019-11-30", end: "2022-12-01" },
     { name: "Playwright", start: "2020-05-01" },
     { name: "MongoDB", start: "2017-01-01", end: "2019-12-30" },
     { name: "Jest", start: "2017-01-01" },
-    { name: "Express.js", start: "2017-01-01", end: "2019-12-30" }
+    { name: "Express.js", start: "2017-01-01", end: "2019-12-30" },
+    { name: "Amazon Bedrock", start: "2026-02-01" },
+    { name: "LangChain", start: "2026-02-01" },
+    { name: "LangGraph", start: "2026-02-01" }
   ];
   const orderedSkills = skills.map((skill) => {
     const { start, end } = skill;
