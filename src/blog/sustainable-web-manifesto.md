@@ -1,5 +1,5 @@
 ---
-title: The Sustainable Web Manifesto: Building a Greener Internet
+title: "The Sustainable Web Manifesto: Building a Greener Internet"
 slug: sustainable-web-manifesto
 subtitle: An introduction to the Sustainable Web Manifesto and its principles for creating a more sustainable, ethical, and resilient internet.
 category: sustainability
@@ -7,7 +7,7 @@ tags: [sustainability, web, manifesto, environment, green-tech]
 mainImage: https://res.cloudinary.com/antonio-rossi/image/upload/w_1000,fl_progressive/v1646323595/kelly-sikkema-gcHFXsdcmJE-unsplash_w2qpxu.jpg
 published: false
 date: 2026-01-26
-layout: development
+template: development
 ---
 
 ## Introduction
@@ -20,12 +20,12 @@ As the planet faces unprecedented climate change, the internet is both part of t
 
 ## The Six Principles of the Sustainable Web Manifesto
 
-1. **Clean**: The services we provide and use should be powered by renewable energy.
-2. **Efficient**: Our products and services should use the least amount of energy and material resources possible.
-3. **Open**: We should build accessible products that allow for the open exchange of information and give users control over their data.
-4. **Honest**: Our designs and content should not mislead or exploit users.
-5. **Regenerative**: Our work should support an economy that nourishes both people and the planet.
-6. **Resilient**: Our products and services should function where and when people need them most.
+1. *Clean*: The services we provide and use should be powered by renewable energy.
+2. *Efficient*: Our products and services should use the least amount of energy and material resources possible.
+3. *Open*: We should build accessible products that allow for the open exchange of information and give users control over their data.
+4. *Honest*: Our designs and content should not mislead or exploit users.
+5. *Regenerative*: Our work should support an economy that nourishes both people and the planet.
+6. *Resilient*: Our products and services should function where and when people need them most.
 
 ## Join the Movement
 

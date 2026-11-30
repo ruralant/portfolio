@@ -6,7 +6,7 @@ category: programming
 tags: [typescript]
 published: false
 date: 2022-04-12
-layout: development
+template: development
 ---
 
 <script>
@@ -25,7 +25,7 @@ layout: development
 
 In the <a href="https://www.antoniorossi.net/blog/development/types-in-typescript-2" target="_blank" rel="noreferrer">previous article</a> we had a look a the type `any` and `unknown`.
 
-Alongside the two types (but in particular `any`), to avoid errors at runtime, it can be useful to use **type assertion**.
+Alongside the two types (but in particular `any`), to avoid errors at runtime, it can be useful to use *type assertion*.
 
 This is an example of type assertion:
 

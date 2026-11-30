@@ -7,7 +7,7 @@ tags: [javascript]
 mainImage: /og-images/dsg-analytics.png?v=1
 published: false
 date: 2021-10-25
-layout: development
+template: development
 ---
 
 # { title }

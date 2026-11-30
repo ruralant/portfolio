@@ -6,7 +6,7 @@ category: front end
 tags: [react, webpack]
 published: false
 date: 2025-07-08
-layout: development
+template: development
 ---
 
 <script>

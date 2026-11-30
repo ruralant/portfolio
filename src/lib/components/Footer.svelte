@@ -24,8 +24,8 @@
           class="border-line-strong bg-surface text-ink group-hover:border-ink group-hover:text-accent border-l px-3 py-2 font-medium transition-colors"
         >
           Website Carbon<span aria-hidden="true">&nbsp;↗</span><span class="sr-only">
-            (opens in a new tab)</span
-          >
+            (opens in a new tab)
+          </span>
         </span>
       </a>
       <p class="text-muted mt-2 text-xs">Cleaner than 98% of pages tested</p>
@@ -52,8 +52,8 @@
               rel="noopener noreferrer"
             >
               LinkedIn<span aria-hidden="true">&nbsp;↗</span><span class="sr-only">
-                (opens in a new tab)</span
-              >
+                (opens in a new tab)
+              </span>
             </a>
           </li>
           <li><a class={footerLink} href={resolve("rss.xml")}>RSS feed</a></li>
@@ -65,9 +65,12 @@
   <div class="text-muted flex flex-wrap justify-between gap-2 pb-10 text-xs tabular-nums">
     <p>
       © 2016–{year} Antonio Rossi ·
-      <a class="hover:text-accent text-muted no-underline transition-colors" href={resolve("terms")}
-        >Terms</a
+      <a
+        class="hover:text-accent text-muted no-underline transition-colors"
+        href={resolve("terms")}
       >
+        Terms
+      </a>
     </p>
     <p>v{__APP_VERSION__}</p>
   </div>

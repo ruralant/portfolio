@@ -6,7 +6,7 @@ category: programming
 tags: [typescript, types, basics]
 published: true
 date: 2022-04-18
-layout: development
+template: development
 ---
 
 <script>
@@ -109,7 +109,7 @@ const y: number = 0.1;
 const z: number = 123.456;
 ```
 
-`bigInt` are numbers that are larger than `9007199254740991` (9 quadrillions) or ``. In JavaScrip this limit can be retrieved using `Number.MAX_SAFE_INTEGER`.
+`bigInt` are numbers that are larger than `9007199254740991` (9 quadrillions) or ". In JavaScrip this limit can be retrieved using `Number.MAX_SAFE_INTEGER`.
 
 ```ts
 const bigNumber: bigint = 150n;

@@ -9,7 +9,7 @@ mainImageWebP: https://res.cloudinary.com/antonio-rossi/image/upload/w_1000,fl_p
 mainImageAlt: An image of pure water with wite sand
 published: false
 date: 2022-03-30
-layout: development
+template: development
 ---
 
 Functional programming is a paradigm of writing code using functions and expressions without mutating data and state.
@@ -69,7 +69,7 @@ There are several other methods in JavaScript that are compatible with the funct
 
 ### Functions
 
-The fact that JavaScript provides us with such methods is nice. However, as developers we spend most of our time creating our own functions. To adhere at the functional programming paradigm, we're going to use a combination of **_pure functions_** and **_high-order functions_**.
+The fact that JavaScript provides us with such methods is nice. However, as developers we spend most of our time creating our own functions. To adhere at the functional programming paradigm, we're going to use a combination of *_pure functions_* and *_high-order functions_*.
 
 #### Pure functions
 

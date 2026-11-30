@@ -10,7 +10,7 @@ mainImageAlt: An image of pure water with wite sand
 mainImageThumb: https://res.cloudinary.com/antonio-rossi/image/upload/w_300,fl_progressive/v1648646194/articles/functional-programming/pure_zyijgf.jpg
 published: false
 date: 2022-05-10
-layout: development
+template: development
 ---
 
 Open soarch anail

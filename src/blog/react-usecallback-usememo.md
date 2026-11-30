@@ -6,7 +6,7 @@ category: front end
 tags: [react, hooks, memorisation]
 published: true
 date: 2022-05-22
-layout: development
+template: development
 ---
 
 <script>
@@ -80,7 +80,7 @@ const Todos = ({ todos }) => {
 export default Todos;
 ```
 
-**Solution**: wrapping `Todo` component with `memo` will do the trick. In this way, even if the parent component re-rended, the `Todo` component will not as its state didn't change.
+*Solution*: wrapping `Todo` component with `memo` will do the trick. In this way, even if the parent component re-rended, the `Todo` component will not as its state didn't change.
 
 ```jsx
 // Todos.js
@@ -163,7 +163,7 @@ If you consider what we did in the `memo` example above, you might be surprised 
 
 The reason for the re-rendering is that the `addTodo` function is recreated every time the component re-render. For this reason, as the function is always a new one, the state of the component `Todo` component is changing and that triggers the re-rended even if wrapped in `memo`.
 
-**Solution**: wrapping the function `addTodo` in a `useCallback` hook, will prevent it from be recreated and, consequently, the component to be re-rendered.
+*Solution*: wrapping the function `addTodo` in a `useCallback` hook, will prevent it from be recreated and, consequently, the component to be re-rendered.
 
 ```jsx
 // index.js
@@ -222,7 +222,7 @@ export default memo(Todos);
 
 ### useMemo
 
-`useMemo` has a similar behavior as `useCallback` but instead of returning a memorised function, it returns a memorised **_value_**.
+`useMemo` has a similar behavior as `useCallback` but instead of returning a memorised function, it returns a memorised *_value_*.
 This can be particularly useful in the presence of resource-expensive functions. If the same input is provided, the function will not run and the memorised optput will be returned.
 
 As `useCallback`, the hook only runs if one of the dependencies updates.
@@ -277,7 +277,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
 ```
 
-**Solution**: wrapping the `expensiveCalculation` with `useMemo`, the function will run only exclusively during the first render cycle. After that, if the component re-render, the funtion won't run again making the page much more responsive.
+*Solution*: wrapping the `expensiveCalculation` with `useMemo`, the function will run only exclusively during the first render cycle. After that, if the component re-render, the funtion won't run again making the page much more responsive.
 
 ```jsx
 import { useState, useMemo } from "react";

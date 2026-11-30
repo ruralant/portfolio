@@ -6,7 +6,7 @@ category: javascript
 tags: [javascript]
 published: true
 date: 2023-08-24
-layout: development
+template: development
 ---
 
 <script>

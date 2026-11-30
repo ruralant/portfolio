@@ -6,7 +6,7 @@ category: green software
 tags: [javascript, carbon, emissions]
 published: true
 date: 2023-05-12
-layout: development
+template: development
 ---
 
 <script>
@@ -65,7 +65,7 @@ const estimatedEmissions = perByte(bytes, greenHost).toFixed(3);
 console.log(emissions); // 0.01kgCO2e
 ```
 
-For most of the use cases, this can be enough. However, we can also choose which model to use between the **_OneByte_** and the **_Sustainable Web Design_** model.
+For most of the use cases, this can be enough. However, we can also choose which model to use between the *_OneByte_* and the *_Sustainable Web Design_* model.
 
 #### OneByte
 

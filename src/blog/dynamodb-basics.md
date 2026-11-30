@@ -10,7 +10,7 @@ mainImageAlt: An image of pure water with wite sand
 mainImageThumb: https://res.cloudinary.com/antonio-rossi/image/upload/w_300,fl_progressive/v1648646194/articles/functional-programming/pure_zyijgf.jpg
 published: false
 date: 2022-05-10
-layout: development
+template: development
 ---
 
 Relational database are ineficient when we need to process largely unstructure data with hugn volume and high frequency. This is where NoSQL dataase can help.
@@ -48,14 +48,14 @@ finegrane access control
 
 ### Terminology: SQL vs DynamoDB
 
-| SQL                                     | Nosql                                                         |
-| --------------------------------------- | ------------------------------------------------------------- |
-| Tables                                  | Tables                                                        |
-| Rows                                    | Items                                                         |
-| Columns                                 | Attributes                                                    |
+| SQL | Nosql |
+| --- | --- |
+| Tables | Tables |
+| Rows | Items |
+| Columns | Attributes |
 | Primary Keys (Multicolumn and Optional) | Primary keys - Mandatory, minumum one, maximum two attributes |
-| Indexes                                 | Local secondary indexes                                       |
-| Views                                   | Global secondary Indexes                                      |
+| Indexes | Local secondary indexes |
+| Views | Global secondary Indexes |
 
 ### DynamoDB Naming Conventions
 
@@ -81,7 +81,7 @@ Sets: unorders collections of strings or numbers. not mix of sata in sets (same 
 
 List and Maps: can be nested in each orther 32, levels deep. yes empty.
 
-List: is an ordered collections of one or more data types: [John, 100, Apples]
+List: is an ordered collections of one or more data types: \[John, 100, Apples\]
 Maps: unordered collection of Key Values pairs. Ideal for JSON and no restrictions of the data types. Be mindful that if you store JSON, it won't be stored as JSON but as a superset (like MongoDB stores in BSON)
 
 ### Consistancy
@@ -194,12 +194,12 @@ If the table use also a Sort Key the mechanism will be the same but the items wi
 
 ### Local Secondary Indexes and Global Indexes
 
-| Department (PK) | Employee Id (SK) | Name  | Age | Location | Date of Join |
-| --------------- | ---------------- | ----- | --- | -------- | ------------ |
-| Board           | 1                | Tim   | 40  | London   | 01-01-2022   |
-| R&D             | 2                | Jim   | 33  | London   | 01-02-2022   |
-| Finance         | 3                | Larry | 55  | Reading  | 01-03-2022   |
-| R&D             | 4                | Molly | 21  | Bristol  | 01-04-2022   |
+| Department (PK) | Employee Id (SK) | Name | Age | Location | Date of Join |
+| --- | --- | --- | --- | --- | --- |
+| Board | 1 | Tim | 40 | London | 01-01-2022 |
+| R&D | 2 | Jim | 33 | London | 01-02-2022 |
+| Finance | 3 | Larry | 55 | Reading | 01-03-2022 |
+| R&D | 4 | Molly | 21 | Bristol | 01-04-2022 |
 
 Department = PK
 Employee id = SK
@@ -211,20 +211,20 @@ if we want all the perople from `R&D` sorted by employee id we can use `departme
 
 however, if we want all the employyes from `R&D` sorted by date of join: You will need create a new Index with the sort key set to date of join
 
-| Department (PK/Secondary K) | Employee Id | Name  | Age | Location | Date of Join (SK) |
-| --------------------------- | ----------- | ----- | --- | -------- | ----------------- |
-| Board                       | 1           | Tim   | 40  | London   | 01-01-2022        |
-| R&D                         | 2           | Jim   | 33  | London   | 01-02-2022        |
-| Finance                     | 3           | Larry | 55  | Reading  | 01-03-2022        |
-| R&D                         | 4           | Molly | 21  | Bristol  | 01-04-2022        |
+| Department (PK/Secondary K) | Employee Id | Name | Age | Location | Date of Join (SK) |
+| --- | --- | --- | --- | --- | --- |
+| Board | 1 | Tim | 40 | London | 01-01-2022 |
+| R&D | 2 | Jim | 33 | London | 01-02-2022 |
+| Finance | 3 | Larry | 55 | Reading | 01-03-2022 |
+| R&D | 4 | Molly | 21 | Bristol | 01-04-2022 |
 
 This new index is called `a Local Secondat Index` as the Departmet is now Primary Key and Seondary Key. Ypu need to create this index when you create the table. You can't create Local Primary Indexes later on. Ypu cna create 5 of them.
 
-| Department | Employee Id | Name  | Age | Location (SPK) | Date of Join (SSK) |
-| ---------- | ----------- | ----- | --- | -------------- | ------------------ |
-| Board      | 1           | Tim   | 40  | London         | 01-01-2022         |
-| R&D        | 2           | Jim   | 33  | London         | 01-02-2022         |
-| Finance    | 3           | Larry | 55  | Reading        | 01-03-2022         |
-| R&D        | 4           | Molly | 21  | Bristol        | 01-04-2022         |
+| Department | Employee Id | Name | Age | Location (SPK) | Date of Join (SSK) |
+| --- | --- | --- | --- | --- | --- |
+| Board | 1 | Tim | 40 | London | 01-01-2022 |
+| R&D | 2 | Jim | 33 | London | 01-02-2022 |
+| Finance | 3 | Larry | 55 | Reading | 01-03-2022 |
+| R&D | 4 | Molly | 21 | Bristol | 01-04-2022 |
 
 Let's say we want to queti all the people from R&D and Board that are based in London. Dynamo provided a Global Secondary Index, an index where the partioton key is different than the primary key. We have a seondary partition key. So location will be a SPK and Date of jon the SSK. Dynamo allws you to create 5 of them. Global secondary index can be created any tme! they are store in their own partiton. They have the own throuput capacity and they can e set separatly. ou can onyl perform eventuallt consistent reads.

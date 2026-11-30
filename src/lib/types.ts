@@ -6,7 +6,7 @@ export interface PostMetadata {
   tags: string[];
   published: boolean;
   date: string;
-  layout: string;
+  template: string;
   mainImage?: string;
   mainImageAlt?: string;
 }
@@ -15,7 +15,7 @@ export interface NowMetadata {
   title: string;
   subtitle: string;
   date: string;
-  layout: string;
+  template: string;
 }
 
 /** A now page entry; `slug` is its filename and its URL under /now */

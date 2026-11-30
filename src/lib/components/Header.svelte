@@ -105,8 +105,8 @@
         rel="noopener noreferrer"
       >
         LinkedIn<span aria-hidden="true">&nbsp;↗</span><span class="sr-only">
-          (opens in a new tab)</span
-        >
+          (opens in a new tab)
+        </span>
       </a>
     </div>
   </div>

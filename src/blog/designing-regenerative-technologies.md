@@ -7,7 +7,7 @@ tags: [technology, sustainability, permacomputing, climate, regenerative]
 mainImage: https://res.cloudinary.com/antonio-rossi/image/upload/w_1000,fl_progressive/v1646323595/kelly-sikkema-gcHFXsdcmJE-unsplash_w2qpxu.jpg
 published: false
 date: 2026-01-26
-layout: development
+template: development
 ---
 
 ![Kévin Bray. Vertical Atlas, 2018.](https://waag.org/_next/image/?url=https%3A%2F%2Fcms.waag.org%2Fsites%2Fwaag%2Ffiles%2F2024-10%2Fkevin_brayvertical_atlas2018.jpg&w=2240&q=90)
@@ -40,10 +40,10 @@ Using the [Public Stack](https://publicstack.net/), the team analyzes the ecolog
 
 ## Project Details
 
-- **Duration:** 1 Jan 2024 – 30 Apr 2026
-- **Team:** Judith Veenkamp, Maro Pebo, Sylke van Duijnen, Emma Schep, Anne Wijnen, Ola Bonati, Floortje Willemse
-- **Partners:** Critical Infrastructure Lab, Willem de Kooning Academie, Het Zoönomisch Instituut, Greenhost
-- **Financiers:** CLICKNL (PPP allowance of the Ministry of Economic Affairs and Climate)
+- *Duration:* 1 Jan 2024 – 30 Apr 2026
+- *Team:* Judith Veenkamp, Maro Pebo, Sylke van Duijnen, Emma Schep, Anne Wijnen, Ola Bonati, Floortje Willemse
+- *Partners:* Critical Infrastructure Lab, Willem de Kooning Academie, Het Zoönomisch Instituut, Greenhost
+- *Financiers:* CLICKNL (PPP allowance of the Ministry of Economic Affairs and Climate)
 
 ## Further Reading
 

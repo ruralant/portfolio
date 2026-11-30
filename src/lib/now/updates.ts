@@ -12,15 +12,15 @@ export async function getNowUpdates(): Promise<NowUpdate[]> {
     .sort((update, next) => Date.parse(next.date) - Date.parse(update.date));
 }
 
-// Links keep their text and bold loses its markers; _x_ and *x* become emphasis
+// Links keep their text and strong (*x*, or **x** from the CMS) loses its markers; _x_ is emphasis
 const toTextParts = (line: string): TextPart[] =>
   line
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .split(/(_[^_]+_|\*[^*]+\*)/)
+    .replace(/\*{1,2}([^*]+)\*{1,2}/g, "$1")
+    .split(/(_[^_]+_)/)
     .filter(Boolean)
     .map((part) =>
-      /^([_*]).+\1$/.test(part)
+      /^_.+_$/.test(part)
         ? { text: part.slice(1, -1), emphasis: true }
         : { text: part, emphasis: false }
     );

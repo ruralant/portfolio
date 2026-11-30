@@ -1,7 +1,7 @@
 # Sveltia CMS configuration — https://sveltiacms.app/en/docs
 #
 # The widget schema below mirrors the frontmatter contract documented in
-# CLAUDE.md (title, slug, subtitle, category, tags, published, date, layout).
+# CLAUDE.md (title, slug, subtitle, category, tags, published, date, template).
 # The CMS conforms to the site: do not add/rename fields here without
 # updating the posts that the loader (src/lib/blog/posts.ts) consumes.
 
@@ -63,9 +63,9 @@ collections:
       - { name: tags, label: Tags, widget: list, required: false, default: [] }
       - { name: published, label: Published, widget: boolean, default: false }
       - { name: date, label: Date, widget: datetime, format: "YYYY-MM-DD", time_format: false }
-      # Maps to the mdsvex layout in mdsvex.config.js; blog posts always use
-      # the development layout.
-      - { name: layout, label: Layout, widget: hidden, default: development }
+      # Maps to the mdsvex template in mdsvex.config.js; blog posts always use
+      # the development template.
+      - { name: template, label: Template, widget: hidden, default: development }
       - { name: body, label: Body, widget: markdown }
 
   # One file per now page update. The newest (by date) is shown at /now; older ones stay
@@ -95,7 +95,7 @@ collections:
           time_format: false,
           hint: The newest date is the one shown at /now
         }
-      - { name: layout, label: Layout, widget: hidden, default: now }
+      - { name: template, label: Template, widget: hidden, default: now }
       # A new update starts from the page's four sections and closing line.
       - name: body
         label: Body
@@ -121,7 +121,7 @@ collections:
 
           _This is a [now page](https://nownownow.com/about). If you have one too, let me know!_
 
-  # Single-page markdown files rendered through their own mdsvex layouts.
+  # Single-page markdown files rendered through their own mdsvex templates.
   - name: pages
     label: Pages
     files:
@@ -137,7 +137,7 @@ collections:
               widget: string,
               hint: 'Free text, e.g. "June 2026"'
             }
-          - { name: layout, label: Layout, widget: hidden, default: colophon }
+          - { name: template, label: Template, widget: hidden, default: colophon }
           - { name: body, label: Body, widget: markdown }
 
 # ---------------------------------------------------------------------------

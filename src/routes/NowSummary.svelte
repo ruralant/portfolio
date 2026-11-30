@@ -38,8 +38,9 @@
           >
             {#each section.points as point, i (i)}
               <li>
-                {#each point as part, j (j)}{#if part.emphasis}<em>{part.text}</em
-                    >{:else}{part.text}{/if}{/each}
+                {#each point as part, j (j)}{#if part.emphasis}<em>
+                      {part.text}
+                    </em>{:else}{part.text}{/if}{/each}
               </li>
             {/each}
           </ul>
