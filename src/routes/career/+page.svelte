@@ -25,10 +25,11 @@
     href="https://www.linkedin.com/in/antoniorossii/"
     target="_blank"
     rel="noopener noreferrer"
-    >LinkedIn profile<span aria-hidden="true" class="text-accent">&nbsp;↗</span><span
+  >
+    LinkedIn profile<span aria-hidden="true" class="text-accent">&nbsp;↗</span><span
       class="sr-only"
     >
-      (opens in a new tab)</span
-    ></a
-  >.
+      (opens in a new tab)
+    </span>
+  </a>.
 </p>
