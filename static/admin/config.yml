@@ -141,11 +141,10 @@ collections:
           - { name: body, label: Body, widget: markdown }
 
 # ---------------------------------------------------------------------------
-# Editorial workflow (draft-as-PR) is NOT yet supported by Sveltia CMS — it is
-# on their roadmap for v1.0. Until then, the equivalent keyed to this site's
-# existing markers is the `published` toggle above: published: false commits
-# to main but hides the entry from all listings/RSS (see getPosts()).
-# When Sveltia 1.0 ships, draft-as-PR becomes a one-line opt-in here:
+# Drafts use the `published` toggle above: published: false commits to main
+# but hides the entry from all listings/RSS (see getPosts()). Sveltia also
+# supports a draft-as-PR Editorial Workflow (https://sveltiacms.app/en/docs/workflows/editorial),
+# which is off here. It is a one-line opt-in, globally or per collection:
 #
 # publish_mode: editorial_workflow
 # ---------------------------------------------------------------------------

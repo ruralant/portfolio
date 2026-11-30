@@ -12,6 +12,10 @@
 // turns those into a failed install). When the latest release is younger than
 // --min-age-days it falls back to the newest release on the same major that is old
 // enough (the "safe target").
+//
+// Vendored packages (VENDORED below) are committed as files, so pnpm can't see them. Their
+// version is read from the file that records it and they get the same registry checks, minus
+// engines and install scripts: nothing installs them, the browser runs the bundle.
 
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -24,6 +28,15 @@ const args = Object.fromEntries(
 );
 const MIN_AGE_DAYS = Number(args["min-age-days"] ?? 7);
 const DAY = 86_400_000;
+
+// `file` records the version (matched by `version`) and holds the upgrade steps.
+const VENDORED = [
+  {
+    name: "@sveltia/cms",
+    file: "static/admin/index.html",
+    version: /Sveltia CMS v(\d+\.\d+\.\d+)/
+  }
+];
 
 const run = (cmd, ...a) => {
   try {
@@ -135,14 +148,8 @@ if (missing.length) {
   process.exit(1);
 }
 
-const outdated = JSON.parse(run("pnpm", "outdated", "--format", "json") || "{}");
-const rows = [];
-
-for (const [name, info] of Object.entries(outdated)) {
-  const { current, latest } = info;
-  if (!current || !latest || current === latest) continue;
-
-  const meta = view(name, "time", "versions");
+const vetRow = (name, current, latest, vendored) => {
+  const meta = view(name, "time", "versions", "dist-tags");
   const published = (v) => new Date(meta.time?.[v] ?? 0).getTime();
   const age = (v) => Math.floor((Date.now() - published(v)) / DAY);
   const stable = (meta.versions ?? []).filter((v) => !isPrerelease(v) && cmp(v, current) > 0);
@@ -192,33 +199,53 @@ for (const [name, info] of Object.entries(outdated)) {
     if (now["dist.attestations"] && !next["dist.attestations"])
       flags.push("PROVENANCE LOST — current version was built with provenance, target was not");
     const added = after.filter((k) => !before.includes(k));
-    if (added.length) flags.push(`NEW install script(s): ${added.join(", ")}`);
+    if (added.length && !vendored) flags.push(`NEW install script(s): ${added.join(", ")}`);
     if (now.license && next.license && now.license !== next.license)
       flags.push(`license ${now.license} → ${next.license}`);
     const engines = nodeOk(next.engines?.node);
-    if (engines.startsWith("NEEDS"))
+    if (engines.startsWith("NEEDS") && !vendored)
       flags.push(`engines.node ${engines} (Netlify and CI build on node ${nodeMajor})`);
 
     detail = {
       ageDays: age(target),
       provenance: next["dist.attestations"] ? "yes" : "no",
-      installScripts: after,
-      peerDependencies: next.peerDependencies ?? {},
+      installScripts: vendored ? [] : after,
+      peerDependencies: vendored ? {} : (next.peerDependencies ?? {}),
       repository: next["repository.url"]
     };
   } else if (!flags.length) {
     flags.push(`nothing newer is ≥ ${MIN_AGE_DAYS}d old yet — skip this round`);
   }
 
-  rows.push({
+  return {
     name,
     current,
     latest,
     target: target ?? null,
     bump: target ? bump(current, target) : null,
+    ...(vendored && { vendored }),
     ...detail,
     flags
-  });
+  };
+};
+
+const outdated = JSON.parse(run("pnpm", "outdated", "--format", "json") || "{}");
+const rows = [];
+
+for (const [name, { current, latest }] of Object.entries(outdated)) {
+  if (!current || !latest || current === latest) continue;
+  rows.push(vetRow(name, current, latest));
+}
+
+for (const { name, file, version } of VENDORED) {
+  const current = readFileSync(file, "utf8").match(version)?.[1];
+  // A silent skip here is how a vendored package falls hundreds of releases behind.
+  if (!current) {
+    console.error(`Can't read the ${name} version from ${file} (expected ${version}).`);
+    process.exit(1);
+  }
+  const latest = view(name, "time", "versions", "dist-tags")["dist-tags"]?.latest;
+  if (latest && cmp(latest, current) > 0) rows.push(vetRow(name, current, latest, file));
 }
 
 // Peer ranges between direct dependencies, once every target is known, so a conflict that a
@@ -271,6 +298,8 @@ if (args.json) {
         `  (${r.ageDays}d old, provenance: ${r.provenance}${r.installScripts.length ? `, install scripts: ${r.installScripts.join("/")}` : ""})`
       : `skip   ${r.name}  ${r.current} (latest ${r.latest})`;
     console.log(head);
+    if (r.vendored)
+      console.log(`         vendored: not in package.json, upgrade steps in ${r.vendored}`);
     for (const f of r.flags) console.log(`         ⚠ ${f}`);
     if (r.repository && r.bump === "MAJOR") console.log(`         repo: ${r.repository}`);
   }
