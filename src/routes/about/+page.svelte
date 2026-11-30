@@ -22,7 +22,8 @@
     { name: "Express.js", start: "2017-01-01", end: "2019-12-30" },
     { name: "Amazon Bedrock", start: "2026-02-01" },
     { name: "LangChain", start: "2026-02-01" },
-    { name: "LangGraph", start: "2026-02-01" }
+    { name: "LangGraph", start: "2026-02-01" },
+    { name: "Claude Code", start: "2025-05-01" }
   ];
   const orderedSkills = skills.map((skill) => {
     const { start, end } = skill;
