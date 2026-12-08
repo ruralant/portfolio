@@ -28,8 +28,8 @@
   --color-line-strong: #cfcbc1;
   /* Form field borders identify the control, so they need 3:1 against the paper (WCAG 1.4.11) */
   --color-field: #8c887e;
-  /* Taken from the lit windows of the solarpunk house */
-  --color-accent: #a24f27;
+  /* Blue-black fountain-pen ink, so the italic accents read as if written by hand */
+  --color-accent: #34507f;
   /* Strings in code blocks, a second colour beside the accent; the olive of the house's garden */
   --color-code-string: #56662e;
 
@@ -129,7 +129,7 @@
     --color-line: #282825;
     --color-line-strong: #3a3935;
     --color-field: #6c6a63;
-    --color-accent: #eba27a;
+    --color-accent: #6685b8;
     --color-code-string: #b5c18c;
   }
 
