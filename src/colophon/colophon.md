@@ -40,7 +40,7 @@ local fallback resized to match its metrics, so the text doesn't jump when the w
 ## Design
 
 - *Styling*: [Tailwind CSS](https://tailwindcss.com) v4 with the typography plugin.
-- *Colour*: cool paper and ink, hairline rules instead of shadows, and a single blue-black accent,
+- *Colour*: warm paper and ink, hairline rules instead of shadows, and a single blue-black accent,
   like fountain-pen ink, so the italic words read as if written by hand, in both light and dark
   modes.
 - *Illustration*: the solarpunk house on the home page is drawn by a small script that models the

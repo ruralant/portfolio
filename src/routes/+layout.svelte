@@ -59,7 +59,7 @@
       .querySelector("meta[name=theme-color]")
       ?.setAttribute(
         "content",
-        document.documentElement.classList.contains("dark") ? "#121418" : "#f3f4f3"
+        document.documentElement.classList.contains("dark") ? "#161412" : "#f7f5f0"
       );
   </script>
 </svelte:head>
