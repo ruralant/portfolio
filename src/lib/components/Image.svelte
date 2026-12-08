@@ -24,8 +24,9 @@
 <enhanced:img
   {src}
   {alt}
-  class={feedImage ? `webfeedsFeaturedVisual ${cls}` : cls}
+  class={`${feedImage ? "webfeedsFeaturedVisual " : ""}bg-surface ${cls}`}
   {fetchpriority}
   {loading}
   {sizes}
+  decoding="async"
 />
