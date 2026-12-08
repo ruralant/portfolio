@@ -19,19 +19,19 @@
     Light theme. The .dark block in @layer base redefines every one of these, so utilities
     such as bg-paper or text-muted follow the theme without a dark: variant.
   */
-  --color-paper: #f7f5f0;
-  --color-surface: #eeebe4;
-  --color-ink: #1e1c19;
-  --color-ink-soft: #46423c;
-  --color-muted: #6a665e;
-  --color-line: #e3dfd6;
-  --color-line-strong: #cec9be;
+  --color-paper: #f7f6f2;
+  --color-surface: #efede7;
+  --color-ink: #1c1b18;
+  --color-ink-soft: #45433d;
+  --color-muted: #6d6a62;
+  --color-line: #e3e0d8;
+  --color-line-strong: #cfcbc1;
   /* Form field borders identify the control, so they need 3:1 against the paper (WCAG 1.4.11) */
-  --color-field: #8a857b;
+  --color-field: #8c887e;
   /* Blue-black fountain-pen ink, so the italic accents read as if written by hand */
   --color-accent: #34507f;
   /* Strings in code blocks, a second colour beside the accent; the olive of the house's garden */
-  --color-code-string: #4f6b3a;
+  --color-code-string: #56662e;
 
   --font-*: initial;
   --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
@@ -121,16 +121,16 @@
 
   .dark {
     color-scheme: dark;
-    --color-paper: #161412;
-    --color-surface: #1f1c19;
-    --color-ink: #ede8e0;
-    --color-ink-soft: #c0b9ae;
-    --color-muted: #918a80;
-    --color-line: #2c2925;
-    --color-line-strong: #3e3a35;
-    --color-field: #6f6a62;
+    --color-paper: #121211;
+    --color-surface: #1b1b19;
+    --color-ink: #edebe5;
+    --color-ink-soft: #bdbab1;
+    --color-muted: #8f8c84;
+    --color-line: #282825;
+    --color-line-strong: #3a3935;
+    --color-field: #6c6a63;
     --color-accent: #a9badb;
-    --color-code-string: #b9c48e;
+    --color-code-string: #b5c18c;
   }
 
   html {

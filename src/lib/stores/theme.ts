@@ -3,7 +3,7 @@ import type { ThemeState } from "#lib/types.js";
 type ThemeStore = { set: (value: ThemeState) => void };
 
 // Matches --color-paper in src/tailwind.css, so the browser chrome blends with the page
-export const THEME_COLORS = { light: "#f7f5f0", dark: "#161412" } as const;
+export const THEME_COLORS = { light: "#f7f6f2", dark: "#121211" } as const;
 
 export function toggleTheme(theme: ThemeStore, $theme: ThemeState) {
   const mode = $theme.mode === "light" ? "dark" : "light";

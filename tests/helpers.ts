@@ -1,7 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 // --color-paper in src/tailwind.css, for each theme
-const PAPER = { dark: "rgb(22, 20, 18)", light: "rgb(247, 245, 240)" };
+const PAPER = { dark: "rgb(18, 18, 17)", light: "rgb(247, 246, 242)" };
 
 const backgroundColor = (page: Page) =>
   page.locator("body").evaluate((body) => window.getComputedStyle(body).backgroundColor);
