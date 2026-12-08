@@ -21,11 +21,20 @@
   }: Props = $props();
 </script>
 
-<enhanced:img
-  {src}
-  {alt}
-  class={feedImage ? `webfeedsFeaturedVisual ${cls}` : cls}
-  {fetchpriority}
-  {loading}
-  {sizes}
-/>
+<!--
+  The pulsing box is a layer behind the image, not the image's own background, so it animates only
+  opacity and the picture covers it once loaded. A <span>, so it stays valid inside a paragraph.
+-->
+<span
+  class="before:animate-placeholder before:bg-surface relative block before:absolute before:inset-0 before:rounded motion-reduce:before:animate-none"
+>
+  <enhanced:img
+    {src}
+    {alt}
+    class={`${feedImage ? "webfeedsFeaturedVisual " : ""}relative ${cls}`}
+    {fetchpriority}
+    {loading}
+    {sizes}
+    decoding="async"
+  />
+</span>

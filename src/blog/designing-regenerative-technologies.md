@@ -10,7 +10,17 @@ date: 2026-01-26
 template: development
 ---
 
-![Kévin Bray. Vertical Atlas, 2018.](https://waag.org/_next/image/?url=https%3A%2F%2Fcms.waag.org%2Fsites%2Fwaag%2Ffiles%2F2024-10%2Fkevin_brayvertical_atlas2018.jpg&w=2240&q=90)
+<script>
+  import verticalAtlas from '#lib/assets/images/blog/vertical-atlas.jpg?enhanced&w=1344;1080;720;540&quality=50';
+  import Image from '#lib/components/Image.svelte';
+</script>
+
+<Image
+  src={verticalAtlas}
+  alt="Kévin Bray, Vertical Atlas, 2018: a world map on a slab of soil curls up like a sheet of paper, wired with coloured cables to a small city and held by ghostly hands"
+  fetchpriority="high"
+  feedImage={true}
+/>
 
 ## Introduction
 
