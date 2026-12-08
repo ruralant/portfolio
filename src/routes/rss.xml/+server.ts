@@ -41,7 +41,7 @@ const xml = (
     <webfeeds:cover image="https://www.antoniorossi.net/android-chrome-192x192.png" />
     <webfeeds:icon>https://www.antoniorossi.net/android-chrome-192x192.png</webfeeds:icon>
     <webfeeds:logo>https://www.antoniorossi.net/android-chrome-192x192.png</webfeeds:logo>
-    <webfeeds:accentColor>a24f27</webfeeds:accentColor>
+    <webfeeds:accentColor>34507f</webfeeds:accentColor>
     <webfeeds:related layout="card" target="browser"/>
     ${posts
       .map(

@@ -40,8 +40,8 @@ local fallback resized to match its metrics, so the text doesn't jump when the w
 ## Design
 
 - *Styling*: [Tailwind CSS](https://tailwindcss.com) v4 with the typography plugin.
-- *Colour*: warm paper and ink, hairline rules instead of shadows, and a single terracotta accent
-  borrowed from the lit windows of the solarpunk house on the home page, in both light and dark
+- *Colour*: cool paper and ink, hairline rules instead of shadows, and a single blue-black accent,
+  like fountain-pen ink, so the italic words read as if written by hand, in both light and dark
   modes.
 - *Illustration*: the solarpunk house on the home page is drawn by a small script that models the
   island in 3D and projects it to a flat SVG. Day and night share one cached file, and the moving

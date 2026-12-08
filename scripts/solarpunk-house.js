@@ -22,12 +22,12 @@ const OUT = {
   component: fileURLToPath(new URL("SolarpunkHouse.svelte", ROUTE))
 };
 
-// [day, night]. Warm paper, ink and terracotta, to match the rest of the site.
+// [day, night]. A cool sky in the site's paper and ink-blue tones; the island keeps its own.
 const PALETTE = {
-  "sky-top": ["#efd5c0", "#1b1d29"],
-  "sky-bottom": ["#f6ede3", "#2a2635"],
-  "sun-lit": ["#f6cba8", "#f6cba8"],
-  sun: ["#eba57a", "#eba57a"],
+  "sky-top": ["#d8dfe8", "#171c28"],
+  "sky-bottom": ["#eef1f3", "#232a38"],
+  "sun-lit": ["#f1dfb9", "#f1dfb9"],
+  sun: ["#e3be7c", "#e3be7c"],
   moon: ["#f3e9d2", "#f3e9d2"],
   star: ["#fffaf0", "#fffaf0"],
   "grass-lit": ["#c6cea8", "#58654e"],
