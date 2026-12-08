@@ -50,6 +50,18 @@
   --text-6xl: 4rem;
   --text-7xl: 5rem;
   --text-8xl: 6rem;
+
+  /*
+    The box behind a loading image (Image.svelte). CSS can't tell when the image arrives, so it
+    pulses a fixed five times, then rests, rather than animating for ever behind the picture.
+  */
+  --animate-placeholder: placeholder 1.6s ease-in-out 0.3s 5;
+
+  @keyframes placeholder {
+    50% {
+      opacity: 0.35;
+    }
+  }
 }
 
 /* Small italic serif label above page titles and section headings, and on metadata */
