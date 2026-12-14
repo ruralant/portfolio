@@ -62,9 +62,26 @@ test.describe("Prerendering", () => {
     for (const path of updates) await expectPrerendered(request, path);
   });
 
+  // The prerender check also fails on a redirect, which has no h1, so the newest now update can't slip in.
+  test("should list every page and published post in the sitemap, all static", async ({
+    request
+  }) => {
+    const listed = await pathsLinkedFrom(request, "/sitemap.xml", /<loc>([^<]+)<\/loc>/g);
+    const posts = await pathsLinkedFrom(
+      request,
+      "/rss.xml",
+      /<link>(https:\/\/www\.antoniorossi\.net\/blog\/[^<]+)<\/link>/g
+    );
+    const pages = PAGES.filter((path) => path !== "/blog/tags");
+    expect(listed).toEqual(expect.arrayContaining([...pages, ...posts]));
+    for (const path of listed) await expectPrerendered(request, path);
+  });
+
   // Endpoint responses look the same over HTTP either way, so check what the build wrote.
-  test("should write the JSON API as static files", () => {
-    const api = fileURLToPath(new URL("../build/api/", import.meta.url));
+  test("should write the JSON API and the sitemap as static files", () => {
+    const build = fileURLToPath(new URL("../build/", import.meta.url));
+    expect(existsSync(join(build, "sitemap.xml"))).toBe(true);
+    const api = join(build, "api");
     expect(existsSync(join(api, "posts.json"))).toBe(true);
     expect(existsSync(join(api, "tags.json"))).toBe(true);
     expect(existsSync(join(api, "tags")) && readdirSync(join(api, "tags")).length > 0).toBe(true);

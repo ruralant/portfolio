@@ -102,7 +102,9 @@ const config: PlaywrightTestConfig = {
   webServer: {
     command: "npm run build && npm run preview",
     port: 4173,
-    reuseExistingServer: true
+    reuseExistingServer: true,
+    // CI builds every responsive image from scratch, which takes 30–55 s, so the default 60 s is too tight.
+    timeout: 180_000
   }
 };
 

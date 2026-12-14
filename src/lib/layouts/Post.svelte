@@ -10,6 +10,7 @@
     subtitle: string;
     date: string | Date;
     tags?: string[];
+    published?: boolean;
     mainImage?: string;
     mainImageAlt?: string;
     slug: string;
@@ -22,6 +23,7 @@
     subtitle,
     date,
     tags = [],
+    published = false,
     mainImage,
     mainImageAlt,
     slug,
@@ -66,8 +68,12 @@
       <div>
         <dt class="eyebrow">Tags</dt>
         <dd class="mt-2 flex flex-col items-start gap-1.5">
+          <!-- A draft's link would make the build write a tag page with no published posts -->
           {#each tags as tag (tag)}
-            <Tag tagName={tag} url={`blog/tags/${encodeURIComponent(tag)}`} />
+            <Tag
+              tagName={tag}
+              url={published ? `blog/tags/${encodeURIComponent(tag)}` : undefined}
+            />
           {/each}
         </dd>
       </div>
