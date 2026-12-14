@@ -11,3 +11,6 @@ Disallow: /blog/photos-2/
 Disallow: /blog/[type]
 Disallow: /blog/[type]/[slug]
 Disallow: /blog/[slug]
+
+# Sitemap
+Sitemap: https://www.antoniorossi.net/sitemap.xml
