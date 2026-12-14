@@ -23,7 +23,7 @@ template: development
 
 ### Assertions
 
-In the <a href="https://www.antoniorossi.net/blog/development/types-in-typescript-2" target="_blank" rel="noreferrer">previous article</a> we had a look a the type `any` and `unknown`.
+In the [previous article](/blog/types-in-typescript-2) we had a look a the type `any` and `unknown`.
 
 Alongside the two types (but in particular `any`), to avoid errors at runtime, it can be useful to use *type assertion*.
 

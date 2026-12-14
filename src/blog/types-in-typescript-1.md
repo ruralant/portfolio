@@ -47,7 +47,7 @@ Let have a bird's eye view at them:
 
 All types in Typescript are a subtype of the `any` type. The `any` type represent any JavaScript value, without constrains.
 
-For a more in-depth analysis of the type `any` and the new type `unknown` please check out my <a href="https://www.antoniorossi.net/blog/development/types-in-typescript-2" target="_blank" rel="noreferrer">dedicated article</a>
+For a more in-depth analysis of the type `any` and the new type `unknown` please check out my [dedicated article](/blog/types-in-typescript-2)
 
 ### Primitive Types:
 
