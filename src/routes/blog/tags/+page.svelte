@@ -1,15 +1,20 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import PageHeader from "#lib/components/PageHeader.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
+
+  const description = "Every topic Antonio Rossi has written about.";
 </script>
 
 <svelte:head>
   <title>Tags · Antonio Rossi</title>
-  <meta name="description" content="Every topic Antonio Rossi has written about." />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="Tags · Antonio Rossi" {description} />
 
 <PageHeader eyebrow="Writing" title="Tags">
   Select a tag to see all the related posts, or go back to

@@ -1,16 +1,19 @@
 <script lang="ts">
   import { companies } from "#lib/data/companies.json";
   import PageHeader from "#lib/components/PageHeader.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import Timeline from "./Timeline.svelte";
+
+  const description =
+    "Antonio Rossi's two most recent software engineering roles, what he built there and the tools he used.";
 </script>
 
 <svelte:head>
   <title>Career · Antonio Rossi</title>
-  <meta
-    name="description"
-    content="Antonio Rossi's two most recent software engineering roles, what he built there and the tools he used."
-  />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="Career · Antonio Rossi" {description} />
 
 <PageHeader eyebrow="Career" title="The cool things I built and where">
   My two most recent roles, what I built there and the tools I used along the way.
