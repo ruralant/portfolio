@@ -1,29 +1,19 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import PageHeader from "#lib/components/PageHeader.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import ContactForm from "./ContactForm.svelte";
+
+  const description =
+    "Send Antonio Rossi a message about green software, climate adaptation, open source or anything else you would like to talk about.";
 </script>
 
 <svelte:head>
   <title>Contact Antonio Rossi</title>
-  <meta
-    name="description"
-    content="Send Antonio Rossi a message about green software, climate adaptation, open source or anything else you would like to talk about."
-  />
-  <meta property="og:title" content="Contact Antonio Rossi" />
-  <meta
-    property="og:description"
-    content="Send Antonio Rossi a message about green software, climate adaptation, open source or anything else you would like to talk about."
-  />
-  <meta property="og:url" content="https://www.antoniorossi.net/contact" />
-  <meta property="og:image" content="https://www.antoniorossi.net/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta
-    property="og:image:alt"
-    content="The monogram AR beside the name Antonio Rossi and the line: software engineer writing about green software and climate adaptation"
-  />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="Contact Antonio Rossi" {description} />
 
 <PageHeader eyebrow="Contact" title="Get in touch">
   Fill in the form and your message lands straight in my inbox. I read everything and I reply to

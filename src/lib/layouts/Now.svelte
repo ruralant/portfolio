@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import Longform from "#lib/components/Longform.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import { formatDate, isoDate } from "#lib/utils.js";
   import type { Snippet } from "svelte";
   import type { NowUpdate } from "#lib/types.js";
@@ -21,22 +22,14 @@
   const isLatest = $derived(updates[0]?.slug === slug);
   const previous = $derived(updates.slice(1));
   const pageTitle = $derived(isLatest ? title : `${title}, ${formatDate(date)}`);
-  const url = $derived(
-    isLatest ? "https://www.antoniorossi.net/now" : `https://www.antoniorossi.net/now/${slug}`
-  );
 </script>
 
 <svelte:head>
   <title>{pageTitle} - Antonio Rossi</title>
   <meta name="description" content={subtitle} />
-  <meta property="og:title" content={pageTitle} />
-  <meta property="og:site_name" content="Antonio Rossi Website" />
-  <meta property="og:description" content={subtitle} />
-  <meta property="og:url" content={url} />
-  <meta name="twitter:title" content={pageTitle} />
-  <meta name="twitter:description" content={subtitle} />
-  <meta name="twitter:card" content="summary" />
 </svelte:head>
+
+<SocialMeta title={pageTitle} description={subtitle} />
 
 <Longform
   {title}
