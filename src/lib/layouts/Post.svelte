@@ -1,5 +1,6 @@
 <script lang="ts">
   import Longform from "#lib/components/Longform.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import Tag from "#lib/components/Tag.svelte";
   import { formatDate, isoDate } from "#lib/utils.js";
   import type { Snippet } from "svelte";
@@ -13,7 +14,6 @@
     published?: boolean;
     mainImage?: string;
     mainImageAlt?: string;
-    slug: string;
     children?: Snippet;
   }
 
@@ -26,7 +26,6 @@
     published = false,
     mainImage,
     mainImageAlt,
-    slug,
     children
   }: Props = $props();
 </script>
@@ -34,20 +33,15 @@
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={subtitle} />
-  <meta property="og:title" content={title} />
-  <meta property="og:site_name" content="Antonio Rossi Website" />
-  <meta property="og:type" content="article" />
-  <meta property="og:description" content={subtitle} />
-  <meta property="og:url" content={`https://www.antoniorossi.net/blog/${slug}`} />
-  <meta property="og:image" itemprop="image" content={mainImage} />
-  <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={subtitle} />
-  <meta name="twitter:image" content={mainImage} />
-  <meta name="twitter:image:alt" content={mainImageAlt} />
-  <meta property="og:image:width" content="300" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:site" content="@ruralant" />
 </svelte:head>
+
+<SocialMeta
+  {title}
+  description={subtitle}
+  type="article"
+  image={mainImage}
+  imageAlt={mainImageAlt}
+/>
 
 <Longform
   {title}

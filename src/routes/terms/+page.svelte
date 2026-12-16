@@ -1,23 +1,20 @@
 <script lang="ts">
   import PageHeader from "#lib/components/PageHeader.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
 
   const contractUrl = "https://m4ow.uk/socw/3.txt";
   const contract = "Search Only Terms Contract: for Access and Use of Website";
+
+  const description =
+    "The terms and conditions that govern access to antoniorossi.net, including the Search Only Terms Contract and its Access Fee.";
 </script>
 
 <svelte:head>
   <title>Terms and Conditions · Antonio Rossi</title>
-  <meta
-    name="description"
-    content="The terms and conditions that govern access to antoniorossi.net, including the Search Only Terms Contract and its Access Fee."
-  />
-  <meta property="og:title" content="Terms and Conditions · Antonio Rossi" />
-  <meta
-    property="og:description"
-    content="The terms and conditions that govern access to antoniorossi.net, including the Search Only Terms Contract and its Access Fee."
-  />
-  <meta property="og:url" content="https://www.antoniorossi.net/terms" />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="Terms and Conditions · Antonio Rossi" {description} />
 
 <PageHeader eyebrow="Legal" title="Terms and Conditions">
   These Terms and Conditions govern access to and use of www.antoniorossi.net (the “Website”),

@@ -34,3 +34,7 @@ export const formatDate = (date: string | Date, withYear = true): string => {
 };
 
 export const isoDate = (date: string | Date): string => new Date(date).toISOString().slice(0, 10);
+
+export const SITE_URL = "https://www.antoniorossi.net";
+
+export const absoluteUrl = (path: string): string => new URL(path, SITE_URL).href;

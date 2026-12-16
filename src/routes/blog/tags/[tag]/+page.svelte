@@ -2,15 +2,20 @@
   import { resolve } from "$app/paths";
   import PageHeader from "#lib/components/PageHeader.svelte";
   import PostListItem from "#lib/components/PostListItem.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import type { PageData } from "./$types";
 
   let { data }: { data: PageData } = $props();
+
+  const description = $derived(`Articles by Antonio Rossi about ${data.tag}.`);
 </script>
 
 <svelte:head>
   <title>{data.tag} · Antonio Rossi</title>
-  <meta name="description" content="Articles by Antonio Rossi about {data.tag}." />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="{data.tag} · Antonio Rossi" {description} />
 
 <PageHeader eyebrow="Tag">
   {#snippet title()}

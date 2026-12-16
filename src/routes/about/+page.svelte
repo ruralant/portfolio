@@ -1,6 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import PageHeader from "#lib/components/PageHeader.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import { calculateExperience } from "#lib/utils.js";
   import { calculatePastExperience } from "#lib/utils.js";
   import Skill from "./Skill.svelte";
@@ -32,15 +33,17 @@
   });
 
   orderedSkills.sort((a, b) => b.value - a.value);
+
+  const description =
+    "Antonio Rossi is a software engineer in the UK who builds efficient, sustainable software and grows his own food.";
 </script>
 
 <svelte:head>
   <title>About · Antonio Rossi</title>
-  <meta
-    name="description"
-    content="Antonio Rossi is a software engineer in the UK who builds efficient, sustainable software and grows his own food."
-  />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="About · Antonio Rossi" {description} />
 
 <PageHeader eyebrow="About" title="About me" />
 

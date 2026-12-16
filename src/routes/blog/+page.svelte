@@ -2,6 +2,7 @@
   import { resolve } from "$app/paths";
   import PageHeader from "#lib/components/PageHeader.svelte";
   import PostListItem from "#lib/components/PostListItem.svelte";
+  import SocialMeta from "#lib/components/SocialMeta.svelte";
   import type { PostMetadata } from "#lib/types.js";
   import type { PageData } from "./$types";
 
@@ -17,15 +18,17 @@
       return groups;
     }, [])
   );
+
+  const description =
+    "Articles by Antonio Rossi on green software, web performance, TypeScript, React and the occasional life update.";
 </script>
 
 <svelte:head>
   <title>Blog · Antonio Rossi</title>
-  <meta
-    name="description"
-    content="Articles by Antonio Rossi on green software, web performance, TypeScript, React and the occasional life update."
-  />
+  <meta name="description" content={description} />
 </svelte:head>
+
+<SocialMeta title="Blog · Antonio Rossi" {description} />
 
 <PageHeader eyebrow="Writing" title="Latest Articles">
   Notes on green software, web performance, TypeScript and React, plus the occasional life update.
