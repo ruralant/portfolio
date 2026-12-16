@@ -24,9 +24,10 @@ test.describe("Social previews", () => {
       const images = metas(html, "og:image");
       expect(images, `${path} og:image`).toHaveLength(1);
       expect(images[0], `${path} og:image`).toMatch(/^https:\/\//);
-      if (images[0].startsWith(SITE)) {
-        const image = await request.get(new URL(images[0]).pathname);
-        expect(image.ok(), `${path} links a missing ${images[0]}`).toBe(true);
+      const image = new URL(images[0]);
+      if (image.origin === SITE) {
+        const file = await request.get(image.pathname);
+        expect(file.ok(), `${path} links a missing ${images[0]}`).toBe(true);
       }
       expect(metas(html, "og:url"), `${path} og:url`).toEqual([SITE + path]);
     }
