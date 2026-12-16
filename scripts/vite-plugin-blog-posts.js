@@ -4,6 +4,8 @@ import { join } from "node:path";
 const ID = "virtual:blog-posts";
 const RESOLVED_ID = `\0${ID}`;
 const BLOG = "src/blog";
+// The pattern the CMS's slug field enforces; it also makes a slug safe to write into code
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const LINK = /\bblog\/([a-z0-9]+(?:-[a-z0-9]+)*)/g;
 const TEXT_FILE = /\.(md|svelte|ts|js|json)$/;
 
@@ -18,6 +20,11 @@ const readPosts = (root) =>
   readdirSync(join(root, BLOG))
     .filter((file) => file.endsWith(".md"))
     .map((file) => {
+      if (!SLUG.test(file.slice(0, -3))) {
+        throw new Error(
+          `${BLOG}/${file}: name posts with lowercase letters, numbers and hyphens only`
+        );
+      }
       const source = readFileSync(join(root, BLOG, file), "utf8");
       const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? "";
       return {
@@ -96,10 +103,7 @@ export function blogPosts() {
     load(id) {
       if (id !== RESOLVED_ID) return;
       const slugs = serve ? readPosts(root).map((post) => post.slug) : shippedSlugs(root);
-      const entries = slugs.map(
-        (slug) =>
-          `  [${JSON.stringify(slug)}, () => import(${JSON.stringify(`/${BLOG}/${slug}.md`)})]`
-      );
+      const entries = slugs.map((slug) => `  ["${slug}", () => import("/${BLOG}/${slug}.md")]`);
       return `export default new Map([\n${entries.join(",\n")}\n]);\n`;
     }
   };
