@@ -7,6 +7,7 @@ import { enhancedImages } from "@sveltejs/enhanced-img";
 import tailwindcss from "@tailwindcss/vite";
 import { readFileSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
+import { blogPosts } from "./scripts/vite-plugin-blog-posts.js";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
@@ -25,6 +26,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       enhancedImages(),
       mdsvex(mdsvexConfig),
+      blogPosts(),
       sveltekit({
         preprocess: [vitePreprocess()],
         adapter: adapter(),

@@ -1,7 +1,7 @@
 ---
 title: Colophon
 subtitle: A designer-y word for "how it's made"
-lastUpdated: "October 2026"
+lastUpdated: "December 2026"
 template: colophon
 ---
 
@@ -60,10 +60,9 @@ phone gets the narrow version instead of the desktop one. Sizing them to the
 article column cut the images for reading every post on a typical phone from
 about 1 MB to 330 KB.
 
-I care about the energy cost of the web — you can
-read more about that in my writing on
-[sustainable](/blog/sustainable-web-manifesto) and
-[regenerative](/blog/designing-regenerative-technologies) software.
+I care about the energy cost of the web: I follow the
+[Sustainable Web Manifesto](https://www.sustainablewebmanifesto.com/), and I've
+written about [measuring a page's carbon emissions](/blog/co2-js).
 
 ## Accessibility
 
