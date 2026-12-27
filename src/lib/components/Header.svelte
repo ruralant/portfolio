@@ -23,6 +23,7 @@
 
 <header
   class="md2:px-8 md3:py-8 max-w-content mx-auto flex w-full items-center justify-between gap-6 px-5 py-6 [view-transition-name:site-header]"
+  data-sveltekit-preload-data="hover"
 >
   <Logo />
 
@@ -72,7 +73,8 @@
       </button>
     </div>
 
-    <nav aria-label="Main" class="mt-6">
+    <!-- Links become visible when the menu opens, so that is when their pages' code loads -->
+    <nav aria-label="Main" class="mt-6" data-sveltekit-preload-code="viewport">
       {#each navigation as item, i (item.url)}
         <a
           href={resolve(item.url)}
