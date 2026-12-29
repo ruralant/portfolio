@@ -1,12 +1,12 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import type { Snippet } from "svelte";
-  import type { Path } from "$app/types";
+  import type { LinkPath } from "#lib/types.js";
 
   interface Props {
     title: string;
     subtitle: string;
-    back: { url: Path; text: string };
+    back: { url: LinkPath; text: string };
     /** Short line above the title on small screens, where the side column is hidden */
     eyebrow: string;
     /** Definition-list rows for the side column */

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import type { Path } from "$app/types";
+  import type { LinkPath } from "#lib/types.js";
 
   interface Props {
     text: string;
-    url: Path;
+    url: LinkPath;
   }
 
   let { text, url }: Props = $props();

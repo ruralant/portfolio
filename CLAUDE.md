@@ -71,6 +71,7 @@ Personal portfolio + blog (antoniorossi.net). SvelteKit site deployed to Netlify
 - `src/lib/utils.ts` — date / experience helpers
 - `src/lib/stores/` — theme: `store.ts` holds a localStorage-backed writable factory (module-private `createWritableStore`; only the `theme` store is exported — follow that pattern for new persisted stores) and `theme.ts` has `toggleTheme`. The store starts in **dark** mode, but a first visit follows the OS `prefers-color-scheme`; after that the choice persists in localStorage.
 - `src/tailwind.css` — all Tailwind theme configuration
+- `scripts/netlify-plugin-atproto/` — publishes the blog's records after a production deploy (see AT Protocol).
 - `static/admin/` — Sveltia CMS, served at `/admin`. `config.yml` mirrors the blog frontmatter contract below, so change both together.
 
 ## Tailwind theme (`src/tailwind.css`) — non-default, read before styling
@@ -95,6 +96,18 @@ Personal portfolio + blog (antoniorossi.net). SvelteKit site deployed to Netlify
 - Code is highlighted by Prism through the `highlight` function in `mdsvex.config.js`, not mdsvex's default twinkleplop, so the `language-*` and token classes the theme-token styles target stay. Markdown image urls stay as written (`import_images: false`).
 - Only `published: true` posts are listed; sorted by `date` descending. Canonical loader: `getPosts()` in `src/lib/blog/posts.ts`.
 - In-post images: import them in a `<script>` block with explicit widths and quality (`import cover from "#lib/assets/images/blog/foo.jpg?enhanced&w=1344;1080;720;540&quality=50";`) and render them with the `Image` component (`<Image src={cover} alt="…" />`). Without `w=`, enhanced-img only builds 1x/2x variants for an imported image, browsers ignore `sizes`, and every phone downloads the full-size file. `Image` sets `sizes` to the measured width of the `Longform` article column, so posts don't pass one; update it if that column changes. The widths cover a 672px column at 1x/2x and phones at 2x/3x; enhanced-img never upscales past the source width. Give the first image `fetchpriority="high"` and `feedImage={true}`, and the rest `loading="lazy"`.
+
+- `blueskyPost` (optional): web address of the site's own Bluesky post about the article. Its replies show under the post (see AT Protocol).
+
+## AT Protocol
+
+- The blog is published to the owner's AT Protocol (Bluesky) account as [standard.site](https://standard.site) records: one `site.standard.publication` and one `site.standard.document` per published post. They hold metadata and a link, not the article text.
+- `PUBLIC_ATPROTO_DID` switches everything on. `vite.config.js` inlines it as `__ATPROTO_DID__`; while it is unset no page mentions AT Protocol, and the `.well-known` files and `api/atproto.json` answer 404. Playwright's web server sets a made-up one, so tests always cover the "on" build.
+- `src/lib/atproto.ts` builds every AT URI. A document's key comes from the post's date and slug, so changing either deletes its record and creates a new one on the next deploy. Never change `PUBLICATION_URI`'s key.
+- Readers trust a record only if the site names it back: `Post.svelte` renders `<link rel="site.standard.document">` and `routes/[x+2e]well-known/[file]` serves `site.standard.publication`, plus `atproto-did`, which makes the domain the account's handle. `netlify.toml` sets their content type. SvelteKit's `*` prerender entry skips escaped route names, hence the route's `entries`. `handleInvalidUrl` lets the crawler pass `at://` links only.
+- `scripts/netlify-plugin-atproto` runs on Netlify's `onSuccess`, in production only, once the pages are live. It compares the account's records with the prerendered `api/atproto.json` and writes the differences, using `ATPROTO_APP_PASSWORD`. A failure is reported in the deploy log without undoing the deploy, and the next deploy retries.
+- `BlueskyReplies.svelte` contacts Bluesky only when the reader presses "Show replies", and loads `src/lib/bluesky.ts` then too. Keep it that way: no avatars, no reply count fetched up front. It leaves out replies that are hidden, labelled, or by people who opted out of being shown to signed-out visitors.
+- Type internal links with `LinkPath` (`src/lib/types.ts`), not `$app/types`' `Path`: with the endpoints included, the union is too large for `resolve()` to type-check.
 
 ## Contact form
 

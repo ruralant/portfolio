@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { blueskyPostUri, documentUri } from "#lib/atproto.js";
+  import BlueskyReplies from "#lib/components/BlueskyReplies.svelte";
   import Longform from "#lib/components/Longform.svelte";
   import SocialMeta from "#lib/components/SocialMeta.svelte";
   import Tag from "#lib/components/Tag.svelte";
@@ -7,6 +9,7 @@
 
   interface Props {
     category: string;
+    slug: string;
     title: string;
     subtitle: string;
     date: string | Date;
@@ -14,11 +17,13 @@
     published?: boolean;
     mainImage?: string;
     mainImageAlt?: string;
+    blueskyPost?: string;
     children?: Snippet;
   }
 
   let {
     category,
+    slug,
     title,
     subtitle,
     date,
@@ -26,6 +31,7 @@
     published = false,
     mainImage,
     mainImageAlt,
+    blueskyPost,
     children
   }: Props = $props();
 </script>
@@ -33,6 +39,9 @@
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={subtitle} />
+  {#if __ATPROTO_DID__ && published}
+    <link rel="site.standard.document" href={documentUri({ slug, date })} />
+  {/if}
 </svelte:head>
 
 <SocialMeta
@@ -71,6 +80,13 @@
           {/each}
         </dd>
       </div>
+    {/if}
+  {/snippet}
+
+  <!-- The inlined constant, not ATPROTO_DID, lets a build without an account drop this code -->
+  {#snippet appendix()}
+    {#if __ATPROTO_DID__ && published && blueskyPost}
+      <BlueskyReplies url={blueskyPost} uri={blueskyPostUri(blueskyPost)} />
     {/if}
   {/snippet}
 

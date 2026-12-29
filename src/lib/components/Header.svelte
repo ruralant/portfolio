@@ -2,7 +2,7 @@
   import { afterNavigate } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import type { Path } from "$app/types";
+  import type { LinkPath } from "#lib/types.js";
   import { theme } from "#lib/stores/store.js";
   import { toggleTheme } from "#lib/stores/theme.js";
   import { Sun, Moon } from "#lib/components/icons/index.js";
@@ -17,7 +17,7 @@
     if (menu?.matches(":popover-open")) menu.hidePopover();
   });
 
-  const isCurrent = (url: Path) =>
+  const isCurrent = (url: LinkPath) =>
     page.url.pathname === `/${url}` || page.url.pathname.startsWith(`/${url}/`);
 </script>
 

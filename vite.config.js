@@ -12,13 +12,17 @@ import { blogPosts } from "./scripts/vite-plugin-blog-posts.js";
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
 export default defineConfig(({ mode }) => {
-  const { PUBLIC_TURNSTILE_SITE_KEY } = loadEnv(mode, process.cwd(), "PUBLIC_");
+  const { PUBLIC_TURNSTILE_SITE_KEY, PUBLIC_ATPROTO_DID } = loadEnv(mode, process.cwd(), "PUBLIC_");
 
   // Without the key the contact form falls back to Cloudflare's "testing only" widget.
   if (process.env.CONTEXT === "production" && !PUBLIC_TURNSTILE_SITE_KEY) {
     throw new Error(
       "PUBLIC_TURNSTILE_SITE_KEY is missing. Add it to Netlify's environment variables with the Builds scope."
     );
+  }
+
+  if (PUBLIC_ATPROTO_DID && !/^did:(plc:[a-z2-7]{24}|web:[a-z0-9.-]+)$/.test(PUBLIC_ATPROTO_DID)) {
+    throw new Error("PUBLIC_ATPROTO_DID must be a DID such as did:plc:…, not a handle.");
   }
 
   return {
@@ -30,12 +34,20 @@ export default defineConfig(({ mode }) => {
       sveltekit({
         preprocess: [vitePreprocess()],
         adapter: adapter(),
-        prerender: { crawl: true, entries: ["*"] }
+        prerender: {
+          crawl: true,
+          entries: ["*"],
+          // The crawler can't parse the at:// links that name a post's AT Protocol record
+          handleInvalidUrl: ({ href, message }) => {
+            if (!href.startsWith("at://")) throw new Error(message);
+          }
+        }
       })
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
-      __TURNSTILE_SITE_KEY__: JSON.stringify(PUBLIC_TURNSTILE_SITE_KEY ?? "")
+      __TURNSTILE_SITE_KEY__: JSON.stringify(PUBLIC_TURNSTILE_SITE_KEY ?? ""),
+      __ATPROTO_DID__: JSON.stringify(PUBLIC_ATPROTO_DID ?? "")
     },
     build: {
       modulePreload: false

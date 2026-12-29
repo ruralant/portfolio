@@ -8,6 +8,7 @@
     "src",
     "vite.config.js",
     "scripts/vite-plugin-blog-posts.js",
+    "scripts/netlify-plugin-atproto",
     "playwright.config.ts",
     "tests"
   ]
