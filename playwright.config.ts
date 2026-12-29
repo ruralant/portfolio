@@ -102,6 +102,11 @@ const config: PlaywrightTestConfig = {
   webServer: {
     command: "npm run build && npm run preview",
     port: 4173,
+    // A made-up account, so the tests cover the AT Protocol files the build writes once one is set
+    env: {
+      PUBLIC_ATPROTO_SIGNING_KEY: "zDnaendgESfFX8cCUtersmjGFEAMdVN6S1Nq2RhUgbFYk7J1d",
+      PUBLIC_ATPROTO_HOST: "https://pds.test"
+    },
     reuseExistingServer: true,
     // CI builds every responsive image from scratch, which takes 30–55 s, so the default 60 s is too tight.
     timeout: 180_000

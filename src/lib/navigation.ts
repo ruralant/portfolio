@@ -1,8 +1,8 @@
-import type { Path } from "$app/types";
+import type { LinkPath } from "#lib/types.js";
 
 export interface NavLink {
   text: string;
-  url: Path;
+  url: LinkPath;
 }
 
 export const navigation: NavLink[] = [

@@ -1,3 +1,8 @@
+import type { Path } from "$app/types";
+
+/** A page or feed to link to. With the endpoints in, there are too many paths for `resolve()` to type-check. */
+export type LinkPath = Exclude<Path, `api/${string}` | `.well-known/${string}`>;
+
 export interface PostMetadata {
   title: string;
   slug: string;
@@ -9,6 +14,8 @@ export interface PostMetadata {
   template: string;
   mainImage?: string;
   mainImageAlt?: string;
+  /** Web address of the Bluesky post announcing this one, whose replies are shown under it */
+  blueskyPost?: string;
 }
 
 export interface NowMetadata {

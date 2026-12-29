@@ -14,3 +14,24 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# AT Protocol apps read these from the browser
+[[headers]]
+  for = "/.well-known/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+# Files without an extension would otherwise be served as application/octet-stream
+[[headers]]
+  for = "/.well-known/atproto-did"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+[[headers]]
+  for = "/.well-known/site.standard.publication"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"
+
+# Publishes the blog to AT Protocol after a production deploy
+[[plugins]]
+  package = "./scripts/netlify-plugin-atproto"
