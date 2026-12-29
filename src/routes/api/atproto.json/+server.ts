@@ -1,14 +1,14 @@
 import { error } from "@sveltejs/kit";
-import { ATPROTO_DID, blueskyPostUri, documentUri, PUBLICATION_URI } from "#lib/atproto.js";
+import { blueskyPostUri, documentUri, PUBLICATION_URI } from "#lib/atproto.js";
 import { getPosts } from "#lib/blog/posts.js";
 import { SITE_URL } from "#lib/utils.js";
 import type { RequestHandler } from "./$types";
 
-export const prerender = Boolean(ATPROTO_DID);
+export const prerender = Boolean(__ATPROTO_SIGNING_KEY__);
 
 // The records scripts/netlify-plugin-atproto writes to the account after a production deploy
 export const GET: RequestHandler = async () => {
-  if (!ATPROTO_DID) error(404, "Not found");
+  if (!__ATPROTO_SIGNING_KEY__) error(404, "Not found");
   const posts = await getPosts();
 
   return Response.json({

@@ -39,7 +39,7 @@
 <svelte:head>
   <title>{title}</title>
   <meta name="description" content={subtitle} />
-  {#if __ATPROTO_DID__ && published}
+  {#if __ATPROTO_SIGNING_KEY__ && published}
     <link rel="site.standard.document" href={documentUri({ slug, date })} />
   {/if}
 </svelte:head>
@@ -83,9 +83,9 @@
     {/if}
   {/snippet}
 
-  <!-- The inlined constant, not ATPROTO_DID, lets a build without an account drop this code -->
+  <!-- Inlined at build time, so a build without an account drops this code -->
   {#snippet appendix()}
-    {#if __ATPROTO_DID__ && published && blueskyPost}
+    {#if __ATPROTO_SIGNING_KEY__ && published && blueskyPost}
       <BlueskyReplies url={blueskyPost} uri={blueskyPostUri(blueskyPost)} />
     {/if}
   {/snippet}

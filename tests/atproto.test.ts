@@ -6,8 +6,7 @@ import { expect, test } from "@playwright/test";
 import { publish } from "../scripts/netlify-plugin-atproto/publish.js";
 import { readReplies, type Thread } from "../src/lib/bluesky";
 
-// Set in playwright.config.ts
-const DID = "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa";
+const DID = "did:web:www.antoniorossi.net";
 const BUILD = fileURLToPath(new URL("../build/", import.meta.url));
 
 interface AtRecord {
@@ -28,6 +27,31 @@ test.describe("AT Protocol records", () => {
     const wellKnown = (file: string) => readFileSync(join(BUILD, ".well-known", file), "utf8");
     expect(wellKnown("atproto-did")).toBe(DID);
     expect(wellKnown("site.standard.publication")).toBe(readManifest().publication.uri);
+  });
+
+  // This file is the account's identity, so a mistake in it takes the account offline
+  test("should describe the account in its DID document", async ({ request }) => {
+    const response = await request.get("/.well-known/did.json", { maxRedirects: 0 });
+    expect(response.headers()["content-type"]).toMatch(/^application\/json/);
+    const did = await response.json();
+    expect(did.id).toBe(DID);
+    expect(did.alsoKnownAs).toEqual(["at://antoniorossi.net"]);
+    // The key and host set in playwright.config.ts
+    expect(did.verificationMethod).toEqual([
+      {
+        id: `${DID}#atproto`,
+        type: "Multikey",
+        controller: DID,
+        publicKeyMultibase: "zDnaendgESfFX8cCUtersmjGFEAMdVN6S1Nq2RhUgbFYk7J1d"
+      }
+    ]);
+    expect(did.service).toEqual([
+      {
+        id: "#atproto_pds",
+        type: "AtprotoPersonalDataServer",
+        serviceEndpoint: "https://pds.test"
+      }
+    ]);
   });
 
   // Readers drop a record whose page doesn't name it back
@@ -60,11 +84,7 @@ const fakeServer = (records: Map<string, Record<string, unknown>>) => {
 
   const request = (async (input: string, init?: RequestInit) => {
     const url = new URL(input);
-    if (url.host === "plc.directory") {
-      return Response.json({
-        service: [{ id: "#atproto_pds", serviceEndpoint: "https://pds.test" }]
-      });
-    }
+    expect(url.host).toBe("pds.test");
     const method = url.pathname.replace("/xrpc/com.atproto.", "");
     const query = Object.fromEntries(url.searchParams);
     const json = () => JSON.parse(init?.body as string);
@@ -124,6 +144,11 @@ test.describe("Publishing to AT Protocol", () => {
     build = mkdtempSync(join(tmpdir(), "atproto-"));
     mkdirSync(join(build, "api"));
     writeFileSync(join(build, "icon.png"), "icon");
+    mkdirSync(join(build, ".well-known"));
+    writeFileSync(
+      join(build, ".well-known/did.json"),
+      JSON.stringify({ service: [{ id: "#atproto_pds", serviceEndpoint: "https://pds.test" }] })
+    );
   });
   test.afterEach(() => rmSync(build, { recursive: true }));
 

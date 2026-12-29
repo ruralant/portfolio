@@ -44,7 +44,7 @@ const blobCid = (bytes) => {
  */
 export async function publish(buildDir, password, request = fetch) {
   const manifestFile = join(buildDir, "api/atproto.json");
-  if (!existsSync(manifestFile)) return "AT Protocol: PUBLIC_ATPROTO_DID isn't set, skipping";
+  if (!existsSync(manifestFile)) return "AT Protocol: no account is set, skipping";
   if (!password) throw new Error("ATPROTO_APP_PASSWORD is missing");
 
   /** @type {Manifest} */
@@ -61,11 +61,7 @@ export async function publish(buildDir, password, request = fetch) {
     );
   };
 
-  const didDocument = await json(
-    did.startsWith("did:web:")
-      ? `https://${did.slice("did:web:".length)}/.well-known/did.json`
-      : `https://plc.directory/${did}`
-  );
+  const didDocument = JSON.parse(readFileSync(join(buildDir, ".well-known/did.json"), "utf8"));
   /** @type {string | undefined} */
   const server = didDocument.service?.find((/** @type {{ id: string }} */ { id }) =>
     id.endsWith("#atproto_pds")

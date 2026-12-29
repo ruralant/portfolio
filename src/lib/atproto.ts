@@ -1,7 +1,11 @@
 import type { PostMetadata } from "#lib/types.js";
 
-/** The site's AT Protocol account. Empty until one is set, which switches the integration off. */
-export const ATPROTO_DID = __ATPROTO_DID__;
+/**
+ * The site's AT Protocol account. Permanent: another host name here means another account. It is the
+ * www host because the bare domain redirects, which did:web resolvers reject.
+ */
+export const ATPROTO_DID = "did:web:www.antoniorossi.net";
+export const ATPROTO_HANDLE = "antoniorossi.net";
 
 // Any fixed TID works, but changing it makes a new publication and orphans the old one
 export const PUBLICATION_URI = `at://${ATPROTO_DID}/site.standard.publication/3mbbbntqk2222`;

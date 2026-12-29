@@ -12,7 +12,11 @@ import { blogPosts } from "./scripts/vite-plugin-blog-posts.js";
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
 export default defineConfig(({ mode }) => {
-  const { PUBLIC_TURNSTILE_SITE_KEY, PUBLIC_ATPROTO_DID } = loadEnv(mode, process.cwd(), "PUBLIC_");
+  const { PUBLIC_TURNSTILE_SITE_KEY, PUBLIC_ATPROTO_SIGNING_KEY, PUBLIC_ATPROTO_HOST } = loadEnv(
+    mode,
+    process.cwd(),
+    "PUBLIC_"
+  );
 
   // Without the key the contact form falls back to Cloudflare's "testing only" widget.
   if (process.env.CONTEXT === "production" && !PUBLIC_TURNSTILE_SITE_KEY) {
@@ -21,8 +25,14 @@ export default defineConfig(({ mode }) => {
     );
   }
 
-  if (PUBLIC_ATPROTO_DID && !/^did:(plc:[a-z2-7]{24}|web:[a-z0-9.-]+)$/.test(PUBLIC_ATPROTO_DID)) {
-    throw new Error("PUBLIC_ATPROTO_DID must be a DID such as did:plc:…, not a handle.");
+  if (PUBLIC_ATPROTO_SIGNING_KEY || PUBLIC_ATPROTO_HOST) {
+    // Public keys start with zDn or zQ3s; a private key pasted by mistake must not be published
+    if (!/^z(Dn|Q3s)[1-9A-HJ-NP-Za-km-z]{45,46}$/.test(PUBLIC_ATPROTO_SIGNING_KEY ?? "")) {
+      throw new Error("PUBLIC_ATPROTO_SIGNING_KEY must be a public key starting with zDn or zQ3s.");
+    }
+    if (!/^https:\/\/[a-z0-9.-]+$/.test(PUBLIC_ATPROTO_HOST ?? "")) {
+      throw new Error("PUBLIC_ATPROTO_HOST must be an address such as https://example.com.");
+    }
   }
 
   return {
@@ -47,7 +57,8 @@ export default defineConfig(({ mode }) => {
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
       __TURNSTILE_SITE_KEY__: JSON.stringify(PUBLIC_TURNSTILE_SITE_KEY ?? ""),
-      __ATPROTO_DID__: JSON.stringify(PUBLIC_ATPROTO_DID ?? "")
+      __ATPROTO_SIGNING_KEY__: JSON.stringify(PUBLIC_ATPROTO_SIGNING_KEY ?? ""),
+      __ATPROTO_HOST__: JSON.stringify(PUBLIC_ATPROTO_HOST ?? "")
     },
     build: {
       modulePreload: false

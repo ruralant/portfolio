@@ -20,7 +20,8 @@ export default ts.config(
         ...globals.node,
         __APP_VERSION__: "readonly",
         __TURNSTILE_SITE_KEY__: "readonly",
-        __ATPROTO_DID__: "readonly"
+        __ATPROTO_SIGNING_KEY__: "readonly",
+        __ATPROTO_HOST__: "readonly"
       },
       ecmaVersion: 2020,
       sourceType: "module"
