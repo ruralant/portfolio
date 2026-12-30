@@ -82,6 +82,11 @@ checks that a message comes from a person rather than a bot, without a puzzle to
 solve. Messages are then stored with [Netlify Forms](https://docs.netlify.com/forms/setup/),
 and only I read them.
 
+Some posts can show their replies from [Bluesky](https://bsky.app). Nothing is
+loaded from there until you press "Show replies". Your browser then asks Bluesky
+for the thread, so Bluesky sees your IP address and which post's replies you
+asked for, as it would if you opened the thread on its own site.
+
 ---
 
 _This page was inspired by [Ky Decker's colophon](https://ky.fyi/colophon) and
