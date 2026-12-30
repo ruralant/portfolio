@@ -17,6 +17,22 @@ test.describe("Navigation", () => {
     await expect(nav.getByRole("link", { name: "Career" })).not.toHaveAttribute("aria-current");
   });
 
+  test("should skip to the content from the first Tab stop", async ({ page }) => {
+    await page.goto("/blog", { waitUntil: "networkidle" });
+    const skipLink = page.getByRole("link", { name: "Skip to content" });
+    await expect(skipLink).toHaveCSS("width", "1px");
+
+    await page.keyboard.press("Tab");
+    await expect(skipLink).toBeFocused();
+    await expect(skipLink).toBeInViewport({ ratio: 1 });
+    await expect(skipLink).toHaveCSS("padding", "8px 16px");
+
+    await page.keyboard.press("Enter");
+    await expect(page.getByRole("main")).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("main").getByRole("link").first()).toBeFocused();
+  });
+
   test.describe("on a phone", () => {
     test.use({ viewport: { width: 375, height: 812 } });
 

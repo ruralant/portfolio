@@ -67,16 +67,18 @@
 <div id="core" class={[data.localTheme, "flex min-h-dvh flex-col"]}>
   <a
     href="#main"
-    class="bg-ink text-paper sr-only z-50 rounded px-4 py-2 text-sm focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+    class="bg-ink text-paper fixed top-4 left-4 z-50 rounded px-4 py-2 text-sm not-focus:sr-only"
   >
     Skip to content
   </a>
 
   <Header />
 
+  <!-- tabindex lets the skip link move focus here, not only the scroll position -->
   <main
     id="main"
-    class="md2:px-8 md3:pt-14 max-w-content md3:pb-32 mx-auto w-full flex-1 px-5 pt-8 pb-24"
+    tabindex="-1"
+    class="md2:px-8 md3:pt-14 max-w-content md3:pb-32 mx-auto w-full flex-1 px-5 pt-8 pb-24 outline-none"
   >
     {@render children?.()}
   </main>
