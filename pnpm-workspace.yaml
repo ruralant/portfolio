@@ -2,6 +2,3 @@ strictPeerDependencies: true
 allowBuilds:
   esbuild: false
   sharp: false
-minimumReleaseAgeExclude:
-  - prettier@3.9.6
-  - svelte@5.56.7

@@ -57,7 +57,7 @@
         <h2 id="previous-updates" class="eyebrow">Previous updates</h2>
         <ol class="mt-6">
           {#each previous as update (update.slug)}
-            {@const current = update.slug === slug}
+            {const current = $derived(update.slug === slug)}
             <li
               class="group border-line md2:grid-cols-[9rem_minmax(0,1fr)_auto] md2:items-baseline relative grid gap-x-8 gap-y-1 border-t py-5 last:border-b"
             >
