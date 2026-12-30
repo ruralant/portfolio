@@ -7,6 +7,7 @@ tags: [javascript, carbon, emissions]
 published: true
 date: 2023-05-12
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jvimj3yn3p22
 ---
 
 <script>

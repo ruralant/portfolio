@@ -7,6 +7,7 @@ tags: [typescript, types, interface, basics]
 published: true
 date: 2023-11-04
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3kdd4yozy2b22
 ---
 
 <script>

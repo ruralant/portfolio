@@ -7,6 +7,7 @@ tags: [fetch priority, lcp, core web vitals]
 published: true
 date: 2023-12-27
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3khifmkln7y22
 ---
 
 <script>

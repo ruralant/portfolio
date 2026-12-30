@@ -7,6 +7,7 @@ tags: [react, hooks, memorisation]
 published: true
 date: 2022-05-22
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3izlvjiyhe722
 ---
 
 <script>

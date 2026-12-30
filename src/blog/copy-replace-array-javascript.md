@@ -1,12 +1,13 @@
 ---
 title: An example of programming language evolution
 slug: copy-replace-array-javascript
-subtitle: Modern vs old JavaScript. The differences when copy and array and replace an element.
+subtitle: Modern vs old JavaScript. The differences when you copy an array and replace an element.
 category: javascript
 tags: [javascript]
 published: true
 date: 2023-08-24
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k5o57zp34f22
 ---
 
 <script>
