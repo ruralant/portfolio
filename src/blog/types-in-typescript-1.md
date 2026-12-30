@@ -7,6 +7,7 @@ tags: [typescript, types, basics]
 published: true
 date: 2022-04-18
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3iwwfbrxovc22
 ---
 
 <script>

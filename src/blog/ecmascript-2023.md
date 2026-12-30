@@ -7,6 +7,7 @@ tags: [javascript, ecma, ecmascript]
 published: true
 date: 2023-07-22
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k333gmxzue22
 ---
 
 <script>

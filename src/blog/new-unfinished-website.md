@@ -7,6 +7,7 @@ tags: [career, optimisation, svelte]
 published: true
 date: 2022-03-28
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3ivbmy73hgl22
 ---
 
 <script>

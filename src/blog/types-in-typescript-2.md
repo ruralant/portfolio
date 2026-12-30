@@ -7,6 +7,7 @@ tags: [typescript]
 published: true
 date: 2022-05-04
 template: development
+blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3iy6mrzdq3322
 ---
 
 <script>
