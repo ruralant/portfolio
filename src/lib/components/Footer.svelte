@@ -1,6 +1,13 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { navigation } from "#lib/navigation.js";
+  import { formatDate } from "#lib/utils.js";
+
+  const profiles = [
+    { text: "GitHub", url: "https://github.com/ruralant" },
+    { text: "Bluesky", url: "https://bsky.app/profile/antoniorossi.net" },
+    { text: "LinkedIn", url: "https://www.linkedin.com/in/antoniorossii/" }
+  ];
 
   const year = new Date().getFullYear();
   const footerLink = "text-ink-soft no-underline transition-colors hover:text-accent";
@@ -44,18 +51,15 @@
         <p class="eyebrow">Elsewhere</p>
         <ul class="mt-4 space-y-2.5">
           <li><a class={footerLink} href={resolve("contact")}>Contact</a></li>
-          <li>
-            <a
-              class={footerLink}
-              href="https://www.linkedin.com/in/antoniorossii/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn<span aria-hidden="true">&nbsp;↗</span><span class="sr-only">
-                (opens in a new tab)
-              </span>
-            </a>
-          </li>
+          {#each profiles as { text, url } (url)}
+            <li>
+              <a class={footerLink} href={url} target="_blank" rel="me noopener noreferrer">
+                {text}<span aria-hidden="true">&nbsp;↗</span><span class="sr-only">
+                  (opens in a new tab)
+                </span>
+              </a>
+            </li>
+          {/each}
           <li><a class={footerLink} href={resolve("rss.xml")}>RSS feed</a></li>
         </ul>
       </nav>
@@ -72,6 +76,8 @@
         Terms
       </a>
     </p>
-    <p>v{__APP_VERSION__}</p>
+    <p>
+      Updated <time datetime={__LAST_UPDATED__}>{formatDate(__LAST_UPDATED__)}</time> · v{__APP_VERSION__}
+    </p>
   </div>
 </footer>

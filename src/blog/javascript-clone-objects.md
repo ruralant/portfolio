@@ -7,6 +7,8 @@ tags: [javascript]
 published: true
 date: 2023-04-16
 template: development
+mainImage: clone.jpg
+mainImageAlt: "a stormtrooper picking up a flower"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jth6e3deln22
 ---
 
@@ -26,7 +28,7 @@ Cloning an object in JavaScript is a common task that developers encounter while
 
 There are different ways to clone an object in JavaScript, and each method has its own advantages and disadvantages. In this article, we will explore the concepts of *shallow copy* and *deep copy* and how they are implemented in JavaScript.
 
-### Shallow Copy
+## Shallow Copy
 
 A shallow copy of an object creates a new object with the same _property references_ as the original object. In other words, if the original object has properties that are objects themselves, the new object will have references to the same objects as the original object. The `Object.assign()` method in JavaScript is a common way to create a shallow copy of an object.
 
@@ -131,7 +133,7 @@ console.log(copiedObject);
 // }
 ```
 
-### Deep Copy
+## Deep Copy
 
 A deep copy of an object creates a new object with the same property values as the original object, but with new references to any objects within the original object. In other words, a deep copy creates a completely new object that is independent of the original object. One way to create a deep copy of an object in JavaScript is by using recursion and the spread operator.
 
@@ -249,7 +251,7 @@ console.log(copiedObject);
 // }
 ```
 
-### Conclusion
+## Conclusion
 
 In conclusion, we learned about the concepts of shallow copy and deep copy and how they are implemented in JavaScript. We also learned about the `Object.assign()` method and the `spread operator`, which are common ways to create a shallow copy of an object. We also learned about the `JSON.parse()` and `JSON.stringify()` methods, which are common ways to create a deep copy of an object.
 

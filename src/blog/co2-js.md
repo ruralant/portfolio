@@ -7,6 +7,8 @@ tags: [javascript, carbon, emissions]
 published: true
 date: 2023-05-12
 template: development
+mainImage: co2.jpg
+mainImageAlt: "a protest sign with a heart that reads: make love not CO₂"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jvimj3yn3p22
 ---
 
@@ -17,7 +19,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jvimj3yn3p22
 
 <Image
   src={mainImage}
-  alt="a stormtrooper picking up a flower"
+  alt="a protest sign with a heart that reads: make love not CO₂"
   fetchpriority="high"
   feedImage={true}
 />
@@ -28,7 +30,7 @@ CO2.js is a lightweight library that helps developers estimate the carbon emissi
 
 In this blog post, we'll take a closer look at CO2.js and explore its features, use cases, and benefits. We'll also provide a code example to show how to use the library.
 
-### Getting Started with CO2.js in the browser or Node.js
+## Getting Started with CO2.js in the browser or Node.js
 
 The easiest way to start to use the library in the browser is to use SkyPack. SkyPack is a CDN that allows us to import npm packages directly in the browser.
 
@@ -44,7 +46,7 @@ Both in the browser and in Node.js, we can use NPM to install the library:
 npm install @tgwf/co2
 ```
 
-### Calculating Carbon Emissions per byte of data
+## Calculating Carbon Emissions per byte of data
 
 CO2.js has a `perByte` function that accepts two arguments:
 
@@ -68,7 +70,7 @@ console.log(emissions); // 0.01kgCO2e
 
 For most of the use cases, this can be enough. However, we can also choose which model to use between the *_OneByte_* and the *_Sustainable Web Design_* model.
 
-#### OneByte
+### OneByte
 
 The OneByte model is based on the [OneByte](https://onebyte.dev/) project. It is a simple model that uses the average carbon intensity of the internet to calculate the carbon emissions per byte of data.
 
@@ -78,7 +80,7 @@ import { co2 } from "@tgwf/co2";
 const oneByte = new co2({ model: "1byte" });
 ```
 
-#### Sustainable Web Design
+### Sustainable Web Design
 
 The Sustainable Web Design model is based on the [Sustainable Web Design](https://sustainablewebdesign.org/) project. It is a more complex model that takes into account the device type, network type, and CPU utilisation to calculate the carbon emissions per byte of data.
 
@@ -104,7 +106,7 @@ const swd = new co2({ model: "swd" });
 const emissions = swd.perVisit(1000000);
 ```
 
-### Checking if a domain for green hosting
+## Checking if a domain for green hosting
 
 Another use case for CO2.js is to check if a domain is hosted on a green host. This can be achieved in the following way:
 
@@ -130,13 +132,13 @@ hosting.check(["antoniorossi.net", "google.com"]).then((result) => {
 
 As we can see, the API will return only the domains that are hosted on a green host.
 
-### Other APIs
+## Other APIs
 
 CO2.js provides also other APIs that can be useful for developers. For example, we can use the `grid-intensity` API to get the carbon intensity of the grid in a specific country or the `ip-to-co2intensity` API to get the carbon intensity of the grid in the country where the user is located.
 
 I'll have a dedicated article on these APIs soon.
 
-### Conclusion
+## Conclusion
 
 CO2.js is a powerful tool for web developers who want to build environmentally friendly web applications. The library is easy to use and integrates with various third-party tools, making it an ideal solution for sustainability reporting, carbon offsetting, and environmental optimization.
 

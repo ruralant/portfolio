@@ -7,6 +7,8 @@ tags: [javascript, ecma, ecmascript]
 published: true
 date: 2023-07-22
 template: development
+mainImage: 2023.jpg
+mainImageAlt: "a new desktop folder called 2023"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k333gmxzue22
 ---
 
@@ -24,7 +26,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k333gmxzue22
 
 ECMAScript 2023 is the next version of the JavaScript language. It was released in June 2023 and it is the 14th edition of the ECMAScript standard. As JavaScript (and Typescript) developers, it's important to keep up with the latest changes in the language. In this blog post, we'll take a look at some of the new features that are coming in ECMAScript 2023.
 
-### Array.findLast() and Array.findLastIndex()
+## Array.findLast() and Array.findLastIndex()
 
 The two new methods allow you to search an array starting from it's end. It's the classic example of a really welcome method (at least for me) because it just enhance the DX (developer experience). Yes, you could achieve the same result manually reversing the array but having a method embedded in the language offers a cleaner, more intuitive and easier way to write/read/debug the code.
 
@@ -36,7 +38,7 @@ const lastEvenNumber = numbers.findLast((num) => num % 2 === 0);
 console.log(lastEvenNumber); // Result: 4
 ```
 
-### Hashbang (#!)
+## Hashbang (#!)
 
 You can now add an hashbang symbol (`#!`) at the start of a script. This new symbol allow you to specify which JS interpreter should execute the script. Personally speaking I was already familiar with this concept as it's part of the Unix word since ages and I'm pretty sure you could already do this in Node or Deno. However, it's nice to see it officially added to the language.
 
@@ -49,7 +51,7 @@ Example:
 console.log("Hello World!");
 ```
 
-### Symbols as WeakMap keys
+## Symbols as WeakMap keys
 
 I believe it' beneficial to have a better understanding of the WeakMap data structure before diving into this new feature. A WeakMap is a collection of key/value pairs in which the keys are weakly referenced. This means that if there are no other references to a key, the key/value pair will be garbage collected. This is useful for storing data that is associated with a particular object, but that should be garbage collected when the object is no longer in use.
 
@@ -63,7 +65,7 @@ const weakMap = new WeakMap();
 weakMap.set(symbolKey, "This data is associated with the unique symbol key.");
 ```
 
-### Change array by copying it
+## Change array by copying it
 
 This new features relates nicely with the blog post I wrote about a few weeks ago: [How to clone an object in JavaScript](/blog/javascript-clone-objects).
 
@@ -119,7 +121,7 @@ console.log(originalArray); // [1, 2, 3, 4, 5]
 console.log(newArray); // [1, 2, 6, 4, 5]
 ```
 
-### Conclusion
+## Conclusion
 
 ECMAScript 2023 is a can be seen as a minor release of the language. However, it's nice to see that the language is still evolving in a direction that is making it more versatile and easier to use.
 

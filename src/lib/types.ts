@@ -12,7 +12,9 @@ export interface PostMetadata {
   published: boolean;
   date: string;
   template: string;
+  /** File name of the cover in src/lib/assets/images/blog, used for link previews and the feed */
   mainImage?: string;
+  /** The same text as the cover's `alt` in the post */
   mainImageAlt?: string;
   /** Web address of the Bluesky post announcing this one, whose replies are shown under it */
   blueskyPost?: string;

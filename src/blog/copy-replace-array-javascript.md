@@ -7,6 +7,8 @@ tags: [javascript]
 published: true
 date: 2023-08-24
 template: development
+mainImage: evolution.jpg
+mainImageAlt: "silhouettes of an ape evolving into a human, followed by a man walking while looking at his phone"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k5o57zp34f22
 ---
 
@@ -17,7 +19,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k5o57zp34f22
 
 <Image
   src={mainImage}
-  alt="a stormtrooper picking up a flower"
+  alt="silhouettes of an ape evolving into a human, followed by a man walking while looking at his phone"
   fetchpriority="high"
   feedImage={true}
 />
@@ -28,7 +30,7 @@ I worked in the field long enough to remember when in JavaScript all the variabl
 
 Let's take a common task and compare how it was done in the past and how it is done now.
 
-### Copy an array and replace one element at a specific index
+## Copy an array and replace one element at a specific index
 
 I saw people approaching the problem using `.map` in the following way (I'm going to use old fashioned syntax to have a little but of fun):
 
@@ -62,7 +64,7 @@ console.log(newArray); // [1, 2, 100, 4, 5];
 
 One line of code instead of seven, 36 characters typed instead of 185. And I would argue that it's way more readable.
 
-### Conclusion
+## Conclusion
 
 I still hear people complaining about how awful is working with JavaScript/Typescript. And, although the weird behaviours are mostly still there, the language has made massive progress and, as already mentioned in my previous posts, I strongly encourage people to keep up with the new features and use them as much as possible. You your and your colleagues sanity sake.
 

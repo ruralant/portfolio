@@ -12,7 +12,7 @@ choices behind it.
 
 ## About this site
 
-The source code is [open on GitHub](https://github.com/ruralant). I rebuild and
+The source code is [open on GitHub](https://github.com/ruralant/portfolio). I rebuild and
 refine it little by little rather than chasing a big redesign, so it grows the
 same way I do — incrementally, and with intention.
 
@@ -21,7 +21,7 @@ same way I do — incrementally, and with intention.
 - *Framework*: [SvelteKit 3](https://svelte.dev/docs/kit) with [Svelte 5](https://svelte.dev) and its runes, written in [TypeScript](https://www.typescriptlang.org).
 - *Content*: written in Markdown and processed with [mdsvex](https://mdsvex.pngwn.io), so posts and pages like this one are just files.
 - *Images*: optimised at build time with [`@sveltejs/enhanced-img`](https://svelte.dev/docs/kit/images) into AVIF and WebP, in several widths sized to the column they sit in.
-- *Code highlighting*: [Prism](https://prismjs.com) with the One Dark theme.
+- *Code highlighting*: [Prism](https://prismjs.com), coloured with the site's own theme.
 - *Hosting*: deployed on [Netlify](https://www.netlify.com).
 - *Tooling*: [Vite](https://vite.dev), [ESLint](https://eslint.org) and [Prettier](https://prettier.io) keep the codebase tidy.
 - *Testing*: end-to-end tests with [Playwright](https://playwright.dev).

@@ -7,6 +7,8 @@ tags: [aws, lambda]
 published: true
 date: 2023-01-12
 template: development
+mainImage: leaves-middle.jpg
+mainImageAlt: "green leaves surrounded by yellow ones"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jm2uuczqa322
 ---
 

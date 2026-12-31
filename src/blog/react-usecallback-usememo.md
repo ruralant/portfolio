@@ -3,10 +3,12 @@ title: How to optimise React with useMemo and useCallBack
 slug: react-usecallback-usememo
 subtitle: How to take advantage of useCallBack and useMemo and when to avoid them
 category: front end
-tags: [react, hooks, memorisation]
+tags: [react, hooks, memoisation]
 published: true
 date: 2022-05-22
 template: development
+mainImage: react-memo.jpg
+mainImageAlt: "an analog camera on top of old photographs"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3izlvjiyhe722
 ---
 
@@ -17,7 +19,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3izlvjiyhe722
 
 <Image
   src={mainImage}
-  alt="analog camera with pictures"
+  alt="an analog camera on top of old photographs"
   fetchpriority="high"
   feedImage={true}
 />
@@ -26,7 +28,7 @@ Memorization in React is a form of caching. The basic idea is that, once a piece
 
 React has three APIs for memorization: `memo`, `useMemo` and `useCallback`.
 
-### React Memo
+## React Memo
 
 React `memo` is a high order component that wraps around a normal component and memorise the rendered output. `memo` will allow React to stop rendering a component if props have not changed.
 
@@ -103,7 +105,7 @@ const Todos = ({ todos }) => {
 export default memo(Todos);
 ```
 
-### useCallback
+## useCallback
 
 The `useCallback` hook returns a memorised function. The hook will only runs if one of the dependencies of the function is updated.
 
@@ -221,7 +223,7 @@ const Todos = ({ todos, addTodo }) => {
 export default memo(Todos);
 ```
 
-### useMemo
+## useMemo
 
 `useMemo` has a similar behavior as `useCallback` but instead of returning a memorised function, it returns a memorised *_value_*.
 This can be particularly useful in the presence of resource-expensive functions. If the same input is provided, the function will not run and the memorised optput will be returned.

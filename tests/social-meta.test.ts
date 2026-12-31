@@ -32,4 +32,32 @@ test.describe("Social previews", () => {
       expect(metas(html, "og:url"), `${path} og:url`).toEqual([SITE + path]);
     }
   });
+
+  test("should preview every post with its own cover and that image's description", async ({
+    page
+  }) => {
+    const sitemap = await (await page.request.get("/sitemap.xml")).text();
+    const posts = Array.from(
+      sitemap.matchAll(/<loc>[^<]+(\/blog\/[^<]+)<\/loc>/g),
+      ([, path]) => path
+    );
+    expect(posts.length).toBeGreaterThan(0);
+
+    const covers = new Set<string | null>();
+    for (const path of posts) {
+      await page.goto(path);
+      const cover = page.locator("article img").first();
+      if ((await cover.count()) === 0) continue;
+      const meta = (property: string) =>
+        page.locator(`meta[property="${property}"]`).getAttribute("content");
+
+      const image = await meta("og:image");
+      expect(image, `${path} needs a mainImage in its frontmatter`).not.toMatch(/og-image\.png$/);
+      expect(covers, `${path} shares another post's cover`).not.toContain(image);
+      covers.add(image);
+      expect(await meta("og:image:alt"), `${path} mainImageAlt`).toBe(
+        await cover.getAttribute("alt")
+      );
+    }
+  });
 });

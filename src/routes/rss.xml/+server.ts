@@ -1,3 +1,4 @@
+import { getCover } from "#lib/blog/covers.js";
 import { getPosts } from "#lib/blog/posts.js";
 import { absoluteUrl, SITE_URL } from "#lib/utils.js";
 import type { RequestHandler } from "./$types";
@@ -31,7 +32,8 @@ const rfc822 = (date: string) => new Date(date).toUTCString();
 
 const item = (post: PostMetadata) => {
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const image = post.mainImage ? escapeXml(absoluteUrl(post.mainImage)) : undefined;
+  const cover = getCover(post.mainImage);
+  const image = cover ? escapeXml(absoluteUrl(cover)) : undefined;
   return `
     <item>
       <title>${escapeXml(post.title)}</title>

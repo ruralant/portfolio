@@ -6,7 +6,7 @@
     title: string;
     description: string;
     type?: "website" | "article";
-    /** A post's own image; every other page shares the site card */
+    /** A post's own image, 1200×630 like the card every other page shares */
     image?: string;
     imageAlt?: string;
   }
@@ -27,12 +27,12 @@
     {/if}
   {:else}
     <meta property="og:image" content={absoluteUrl("/og-image.png")} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
       content="The monogram AR beside the name Antonio Rossi and the line: software engineer writing about green software and climate adaptation"
     />
   {/if}
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
 </svelte:head>

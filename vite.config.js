@@ -5,11 +5,14 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { enhancedImages } from "@sveltejs/enhanced-img";
 import tailwindcss from "@tailwindcss/vite";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { defineConfig, loadEnv } from "vite";
 import { blogPosts } from "./scripts/vite-plugin-blog-posts.js";
 
 const pkg = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
+
+const lastUpdated = execFileSync("git", ["log", "-1", "--format=%cs"], { encoding: "utf8" }).trim();
 
 export default defineConfig(({ mode }) => {
   const { PUBLIC_TURNSTILE_SITE_KEY, PUBLIC_ATPROTO_SIGNING_KEY, PUBLIC_ATPROTO_HOST } = loadEnv(
@@ -56,6 +59,7 @@ export default defineConfig(({ mode }) => {
     ],
     define: {
       __APP_VERSION__: JSON.stringify(pkg.version),
+      __LAST_UPDATED__: JSON.stringify(lastUpdated),
       __TURNSTILE_SITE_KEY__: JSON.stringify(PUBLIC_TURNSTILE_SITE_KEY ?? ""),
       __ATPROTO_SIGNING_KEY__: JSON.stringify(PUBLIC_ATPROTO_SIGNING_KEY ?? ""),
       __ATPROTO_HOST__: JSON.stringify(PUBLIC_ATPROTO_HOST ?? "")

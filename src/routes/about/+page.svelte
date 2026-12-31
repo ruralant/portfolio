@@ -93,8 +93,8 @@
     </p>
 
     <p>
-      Thank you for taking your time to learn a little but more about myself. If you have any
-      questions, if we have passions in common, or if you just want to say hi, do not hesitate to
+      Thank you for taking your time to learn a little bit more about me. If you have any questions,
+      if we have passions in common, or if you just want to say hi, do not hesitate to
       <a href={resolve("contact")} class="link text-ink">send me a message</a>.
     </p>
   </div>

@@ -7,6 +7,8 @@ tags: [typescript]
 published: true
 date: 2022-05-04
 template: development
+mainImage: types-mug.jpg
+mainImageAlt: "a hand holding a mug that reads “explore the unknown”, with a lake in the background"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3iy6mrzdq3322
 ---
 
@@ -17,14 +19,14 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3iy6mrzdq3322
 
 <Image
   src={mainImage}
-  alt="mug with a lake in the background"
+  alt="a hand holding a mug that reads “explore the unknown”, with a lake in the background"
   fetchpriority="high"
   feedImage={true}
 />
 
 Sometimes, when you write code in a typed language, you have to work with values that are unknown to you at the time you write the code. When that happen, you can use `any` and `unknown` and you can use *type guards* to maintain control of what types your code can handle.
 
-### Any
+## Any
 
 The `any` type can represent any JavaScript value and it can be useful in several situations:
 
@@ -48,7 +50,7 @@ value.toUpperCase();
 // Uncaught TypeError: value.toUpperCase is not a function
 ```
 
-### Unknown
+## Unknown
 
 As we saw in the previous example, the `any` type is really flexible, to the extent that it can be abused and can often cause unexpected errors.
 
@@ -75,7 +77,7 @@ value.map((e) => console.log(e));
 It's not possible to interact, in any way, with a variable of type `unknown`. It'll always error at compiling time.
 On the other hand, you can, always interact with a variable of type `any` and it won't error at compiling time. However, it might error at runtime.
 
-### Conclusion
+## Conclusion
 
 The `unknown` type would have been really useful in one of my previous companies. We were using Angular (framework based on TypeScript) but he had to move really fast and build several product from scratch in a very short period of time. We abused of the type `any`, to the extent that the only difference with JavaScript, was the possibility to use the latest syntactic sugar additions.
 

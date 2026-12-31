@@ -7,6 +7,8 @@ tags: [typescript, types, interface, basics]
 published: true
 date: 2023-11-04
 template: development
+mainImage: pondering.jpg
+mainImageAlt: "a small bronze copy of The Thinker, the statue by Rodin"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3kdd4yozy2b22
 ---
 
@@ -17,20 +19,20 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3kdd4yozy2b22
 
 <Image
   src={mainImage}
-  alt="old typewriter"
+  alt="a small bronze copy of The Thinker, the statue by Rodin"
   fetchpriority="high"
   feedImage={true}
 />
 
 TypeScript provides two ways to define types: `interfaces` and `types`. They are very similar and it's not always clear which one to use. In this article, we will explore the differences between the two and when to use one over the other.
 
-### What the TypeScript documentation says?
+## What the TypeScript documentation says?
 
 Accordingly to the TypeScript documentation, it's mainly a personal preference as the differences between the two are minimal. However, they also seems to advice to use `interface` as default and only use `type` for specific cases.
 
 This is what I also do in my daily work. However, it's important to know some of the edge cases where using `interfaces` can lead to unexpected behaviors and other cases where `types` are more appropriate.
 
-### Types
+## Types
 
 The `type` keyword can be used to create any sort of types in TypeScript, not just objects (as it's the case with interfaces).
 
@@ -46,7 +48,7 @@ doSomething(1); // ok
 doSomething(true); // error: Argument of type 'boolean' is not assignable to parameter of type 'StringOrNumber'.
 ```
 
-### Interfaces
+## Interfaces
 
 The `interface` keyword is used to define exclusively object types. They work similarly to other object-oriented languages like Java or C#. Differently from `type`, interfaces can be extended and merged.
 
@@ -62,7 +64,7 @@ interface Farmer extends Person {
 }
 ```
 
-### Inheritance
+## Inheritance
 
 In the example above, we saw an interface inheritance in action. We also mentioned that it's not possible to extend a type. This is technically true. However, there is a way to achieve a similar result using `&` (intersection) to combine two types.
 
@@ -83,7 +85,7 @@ This is a perfectly valid and acceptable way to achieve inheritance. However, it
 When you create an interface and use `extend`, TypeScript can cache in it's internal registry. This allows to make future checks against the interface faster. The caching is done by interface name.
 However, using the `&` operator, TypeScript can't cache via name and for this reason needs to compute the intersection every time it's used.
 
-### Declaration merging
+## Declaration merging
 
 Another feature of interfaces is declaration merging. This allows to extend an interface by adding new properties to it by declaring the same interface a second time:
 
@@ -128,7 +130,7 @@ type Person = {
 
 This is a feature but it could also easily lead to unexpected behaviors. And to be honest, if I see a declaration merging in a codebase, I would probably refactor it to use a single interface.
 
-### Conclusion
+## Conclusion
 
 I have the feeling that this article could be summarized in two (really annoying) words: "it depends". However, I hope I was able to provide some useful examples and provide some food for thought. I'll keep using interface as default as per TypeScript documentation. However, I'll also try to remember to use types when it's more appropriate.
 
