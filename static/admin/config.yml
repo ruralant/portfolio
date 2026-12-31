@@ -76,6 +76,21 @@ collections:
             ],
           hint: Link to your own Bluesky post about this article; its replies are shown under it
         }
+      - {
+          name: mainImage,
+          label: Cover image,
+          widget: string,
+          required: false,
+          pattern: ["^[^/]+\\.(jpg|png)$", "a file name such as co2.jpg"],
+          hint: File name of the post's first image in src/lib/assets/images/blog; used for link previews
+        }
+      - {
+          name: mainImageAlt,
+          label: Cover image description,
+          widget: string,
+          required: false,
+          hint: The same text as the image's alt in the post
+        }
       # Maps to the mdsvex template in mdsvex.config.js; blog posts always use
       # the development template.
       - { name: template, label: Template, widget: hidden, default: development }

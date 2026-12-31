@@ -7,6 +7,8 @@ tags: [fetch priority, lcp, core web vitals]
 published: true
 date: 2023-12-27
 template: development
+mainImage: priority.jpg
+mainImageAlt: "the start line of a running track"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3khifmkln7y22
 ---
 
@@ -27,13 +29,13 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3khifmkln7y22
 
 Today I want to dive into Fetch Priority and Largest Contentful Paint (LCP). LCP is a Core Web Vitals metric that measures the time it takes for the largest content element to become visible within the viewport. It is a good indicator of when the main content of the page is loaded and is used to measure the perceived loading speed of a page.
 
-### How can I find the LCP element in a page?
+## How can I find the LCP element in a page?
 
 LCP can be an H1 tag, an image, a video, or any other element that is visible within the viewport. The LCP element is not always the same, and it can change depending on the page content and the viewport size.
 
 To find the LCP element, we can use the DevTools. We can open the Performance tab and record a page load. Once the page load is complete, we can click on the LCP event and see the LCP element highlighted in the page.
 
-### The LCP element is an image. What can I do?
+## The LCP element is an image. What can I do?
 
 The most expensive and tricky LCP element is an image. Images are usually the largest elements on a page, and they can take a long time to load.
 
@@ -49,7 +51,7 @@ If you go to the browser network tab and you reload the page, you will probably 
 
 <Image
   src={priorityHigh}
-  alt="devtool showing priority changing from low to high"
+  alt="devtool showing the image loaded with high priority"
   loading="lazy"
 />
 
@@ -61,7 +63,7 @@ However, it you toggle to the *_Slow 3G_* network in the Throttling dropdown, yo
   loading="lazy"
 />
 
-### How can I decide the priority of an element?
+## How can I decide the priority of an element?
 
 If not specified, the browser will decide the priority of an element based on the element type and the network conditions. However, we can also decide the priority of an element by using the `priority` attribute.
 
@@ -87,7 +89,7 @@ and the result would be the following:
 
 If you decide to add the `fetchpriority` attribute to an element, make sure you do not have the `loading` attribute set to `lazy`. You don't want it anyway if the image is the LCP element.
 
-### What is the different between `fetchpriority` and `loading`?
+## What is the different between `fetchpriority` and `loading`?
 
 The two attributes do similar but different things.
 
@@ -102,7 +104,7 @@ My rule of thumb is:
 - If the element is the LCP element, use `fetchpriority="high"`
 - If the element is not the LCP element, use `loading="lazy"`
 
-### There is every a case where I should use `fetchpriority="low"`?
+## There is every a case where I should use `fetchpriority="low"`?
 
 One example of when you would want to use `fetchpriority="low"` is when you have carousel of images. In this case, you want to load the first image as soon as possible, but you might not care when the other images are loaded. In this case, you can set the `fetchpriority` to `low` for the images that are not visible in the viewport.
 
@@ -113,7 +115,7 @@ One example of when you would want to use `fetchpriority="low"` is when you have
 <li><img src="image4.jpg" fetchpriority="low" /></li>
 ```
 
-### Conclusion
+## Conclusion
 
 Hopefully, this article helped you to understand how to use the `fetchpriority` attribute to improve the user experience. However, it's important to be aware that usually the browser does a good job at deciding the priority of an element, so you should use the `fetchpriority` attribute only when you're not 100% happy with the browser's decision.
 

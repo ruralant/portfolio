@@ -15,7 +15,8 @@
     date: string | Date;
     tags?: string[];
     published?: boolean;
-    mainImage?: string;
+    /** Address of the cropped cover, passed by the route */
+    cover?: string;
     mainImageAlt?: string;
     blueskyPost?: string;
     children?: Snippet;
@@ -29,11 +30,15 @@
     date,
     tags = [],
     published = false,
-    mainImage,
+    cover,
     mainImageAlt,
     blueskyPost,
     children
   }: Props = $props();
+
+  // Counted from the last commit, not from today, so the server and the browser agree
+  const year = $derived(new Date(date).getUTCFullYear());
+  const dated = $derived(year <= new Date(__LAST_UPDATED__).getUTCFullYear() - 2);
 </script>
 
 <svelte:head>
@@ -44,13 +49,7 @@
   {/if}
 </svelte:head>
 
-<SocialMeta
-  {title}
-  description={subtitle}
-  type="article"
-  image={mainImage}
-  imageAlt={mainImageAlt}
-/>
+<SocialMeta {title} description={subtitle} type="article" image={cover} imageAlt={mainImageAlt} />
 
 <Longform
   {title}
@@ -89,6 +88,12 @@
       <BlueskyReplies url={blueskyPost} uri={blueskyPostUri(blueskyPost)} />
     {/if}
   {/snippet}
+
+  {#if dated}
+    <p class="not-prose border-line text-ink-soft mb-10 border-b pb-8 text-base leading-relaxed">
+      I wrote this in {year}, so some details may be out of date.
+    </p>
+  {/if}
 
   {@render children?.()}
 </Longform>

@@ -4,4 +4,4 @@
   let { data }: { data: PageData } = $props();
 </script>
 
-<data.Post />
+<data.Post cover={data.cover} />

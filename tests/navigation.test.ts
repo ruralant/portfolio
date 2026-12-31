@@ -17,6 +17,18 @@ test.describe("Navigation", () => {
     await expect(nav.getByRole("link", { name: "Career" })).not.toHaveAttribute("aria-current");
   });
 
+  test("should link the profiles and date the last update in the footer", async ({ page }) => {
+    await page.goto("/");
+    const elsewhere = page.getByRole("navigation", { name: "Elsewhere" });
+    for (const name of ["GitHub", "Bluesky", "LinkedIn"]) {
+      await expect(elsewhere.getByRole("link", { name })).toHaveAttribute("rel", /^me /);
+    }
+    await expect(page.getByRole("contentinfo").locator("time")).toHaveAttribute(
+      "datetime",
+      /^\d{4}-\d{2}-\d{2}$/
+    );
+  });
+
   test("should skip to the content from the first Tab stop", async ({ page }) => {
     await page.goto("/blog", { waitUntil: "networkidle" });
     const skipLink = page.getByRole("link", { name: "Skip to content" });

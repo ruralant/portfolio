@@ -29,7 +29,7 @@
     <div>
       <dt class="eyebrow">Source</dt>
       <dd class="mt-2">
-        <a class="link text-ink" href="https://github.com/ruralant">GitHub</a>
+        <a class="link text-ink" href="https://github.com/ruralant/portfolio">GitHub</a>
       </dd>
     </div>
   {/snippet}

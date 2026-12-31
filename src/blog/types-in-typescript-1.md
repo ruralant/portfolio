@@ -7,6 +7,8 @@ tags: [typescript, types, basics]
 published: true
 date: 2022-04-18
 template: development
+mainImage: types-typewriter.jpg
+mainImageAlt: "an old typewriter"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3iwwfbrxovc22
 ---
 
@@ -17,7 +19,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3iwwfbrxovc22
 
 <Image
   src={mainImage}
-  alt="old typewriter"
+  alt="an old typewriter"
   fetchpriority="high"
   feedImage={true}
 />
@@ -28,7 +30,7 @@ I'm saying re-learning because I actually worked 4 years with TypeScript. But I 
 
 I hope this series of articles will be a good summary for both people starting their TypeScript journey and more advance developer that, like me, wants to have a better understanding of the quirkiness of the language.
 
-### What is TypeScript?
+## What is TypeScript?
 
 Accordingly to Microsoft:
 
@@ -36,7 +38,7 @@ Accordingly to Microsoft:
 
 In more technical terms, it's a strongly typed, object oriented, superset of JavaScript. Basically it compiles into JavaScript and that add on top of it some some additional features.
 
-### Types
+## Types
 
 As the main difference with JavaScript is that is a typed language, I feel like looking into the types could be a good start.
 
@@ -44,13 +46,13 @@ There are several types in TypeScript and it would be impossible to sufficiently
 
 Let have a bird's eye view at them:
 
-### The Any and Unknown type
+## The Any and Unknown type
 
 All types in Typescript are a subtype of the `any` type. The `any` type represent any JavaScript value, without constrains.
 
 For a more in-depth analysis of the type `any` and the new type `unknown` please check out my [dedicated article](/blog/types-in-typescript-2)
 
-### Primitive Types:
+## Primitive Types:
 
 The primitive types are the following:
 
@@ -64,7 +66,7 @@ The primitive types are the following:
 
 They are the most common one and they might not sound new to you.
 
-#### Boolean Type
+### Boolean Type
 
 If you have any basic experience of coding, you might be able to guess the values of this datatype. Boolean values can be either `true` or `false`
 
@@ -73,7 +75,7 @@ const x: boolean = true;
 const y: boolean = false;
 ```
 
-#### String Type
+### String Type
 
 Another easy type to remember is the `string` type, a sequence of Unicode UTF-16 code units, or simply, a piece of text surrounded by quotes.
 
@@ -99,7 +101,7 @@ const poem: string = `I wonder thro' each charter'd street
 
 ```
 
-#### Number and bigint
+### Number and bigint
 
 In TypeScript, numbers are either floating points values or BigIntegers.
 Floating point values (`number`) are numbers without a fixed number of digits before and after the decimal point.
@@ -116,15 +118,15 @@ const z: number = 123.456;
 const bigNumber: bigint = 150n;
 ```
 
-#### Enum Type
+### Enum Type
 
 `enum` is one of the most recent additions to the TypeScript types list and stands for enumeration. An `enum` is a set of values and you can use it to create a set of constants to be used with variables and properties. The behavior of `enum` is largely different compared with what we saw so far, so I'll explain it in details in a future article.
 
-### Void, null, undefined
+## Void, null, undefined
 
 These are primitive values but on their own do not make much sense. However, they are really useful alongside `functions`.
 
-### Object Types
+## Object Types
 
 The remaining types, called object types, are the second corner store on which the language is build it. Object types are the following:
 
@@ -134,7 +136,7 @@ The remaining types, called object types, are the second corner store on which t
 - `undefined`
 - `never`
 
-### Conclusion
+## Conclusion
 
 This was a quick overview of the types in TypeScript. In the next few articles, we'll deep dive into each one/
 

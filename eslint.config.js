@@ -19,6 +19,7 @@ export default ts.config(
         ...globals.browser,
         ...globals.node,
         __APP_VERSION__: "readonly",
+        __LAST_UPDATED__: "readonly",
         __TURNSTILE_SITE_KEY__: "readonly",
         __ATPROTO_SIGNING_KEY__: "readonly",
         __ATPROTO_HOST__: "readonly"

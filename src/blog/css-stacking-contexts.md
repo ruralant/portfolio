@@ -3,10 +3,12 @@ title: Solving z-index wars with the stacking contexts
 slug: css-stacking-contexts
 subtitle: Possibly the best strategy to solve z-index madness
 category: css
-tags: [css, z-index, insolation, stacking contexts]
+tags: [css, z-index, isolation, stacking contexts]
 published: true
 date: 2023-01-18
 template: development
+mainImage: isolation.jpg
+mainImageAlt: "a person standing alone beside a fence in a snowy field"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jmjuqkzjwy22
 ---
 
@@ -18,7 +20,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3jmjuqkzjwy22
 
 <Image
   src={mainImage}
-  alt="an isolated chair in the middle of a road"
+  alt="a person standing alone beside a fence in a snowy field"
   fetchpriority="high"
   feedImage={true}
 />
@@ -35,7 +37,7 @@ Something like this one:
 
 <Image
   src={pricingUiImage}
-  alt="old carbon score"
+  alt="three pricing cards side by side, with the middle one larger and overlapping the others"
   loading="lazy"
 />
 

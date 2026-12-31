@@ -7,6 +7,8 @@ tags: [career, optimisation, svelte]
 published: true
 date: 2022-03-28
 template: development
+mainImage: home-page.png
+mainImageAlt: "the 2022 home page of this website, with a dark background and a round photo of me"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3ivbmy73hgl22
 ---
 
@@ -20,7 +22,7 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3ivbmy73hgl22
 
 <Image
   src={mainImage}
-  alt="analog camera with pictures"
+  alt="the 2022 home page of this website, with a dark background and a round photo of me"
   fetchpriority="high"
   feedImage={true}
 />
@@ -49,39 +51,39 @@ So today is the day! I finally published my (unfinished) new personal website an
 
 They are all sections and pages that I'm going to add in the next few week. Before wrapping up this first blog post (exciting!), let me brag about a couple of things that are under the hood:
 
-### Energy Efficiency
+## Energy Efficiency
 
 <Image
   src={oldCarbonScore}
-  alt="old carbon score"
+  alt="the old website’s carbon rating: dirtier than 55% of web pages tested, 1.06g of CO₂ per visit"
   loading="lazy"
 />
 
 <Image
   src={newCarbonScore}
-  alt="new carbon score"
+  alt="the new website’s carbon rating: cleaner than 93% of web pages tested, 0.07g of CO₂ per visit"
   loading="lazy"
 />
 
 The website is rated as more efficient than the 96% of the world wide web. I achieve it with a combination of assets optimisation, server side rendering and an extremely small amount of JavaScript shipped to the client. Svelte (the framework that I used) really helped me with that.
 
-### Fast and optimised
+## Fast and optimised
 
 The website has a perfect Lighthouse score. In simple terms, it loads fast also in old devices or with a slow connection and it's accessible by people with disabilities.
 
 <Image
   src={lightHouseScore}
-  alt="light house score"
+  alt="Lighthouse report scoring 100 for performance, accessibility, best practices and SEO"
   loading="lazy"
 />
 
-### It feature a blog
+## It feature a blog
 
 The only feature that I added and that wasn't present in the old website is the blog section. This allows me to stop procrastinating and finding excuses to not finding the time to write articles or blog posts
 .
 I'm using Markdown to write the articles. Nothing super fancy (so far) but I already had to overcome some MDSVEX (Markdown for Svelte) issues and I'll write an article bout that.
 
-### It's (proudly) incomplete
+## It's (proudly) incomplete
 
 As mentioned before, it's missing the career page, the list of my skills and about page. I'll build them in the next few weeks.
 

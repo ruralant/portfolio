@@ -7,6 +7,8 @@ tags: [javascript, ecma, ecmascript]
 published: true
 date: 2023-08-13
 template: development
+mainImage: 2022.jpg
+mainImageAlt: "the number 2022 and a small heart drawn on a wet window"
 blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k4sfpf4kax22
 ---
 
@@ -17,14 +19,14 @@ blueskyPost: https://bsky.app/profile/antoniorossi.net/post/3k4sfpf4kax22
 
 <Image
   src={mainImage}
-  alt="a new desktop folder called 2023"
+  alt="the number 2022 and a small heart drawn on a wet window"
   fetchpriority="high"
   feedImage={true}
 />
 
 Due to the discussions and interests sparked by my previous article about ECMAScript 2023 (at least within my friends and colleagues 😃), I decided to write a follow up article to cover what was added to the language in the 2022 version.
 
-### Top level await
+## Top level await
 
 The await keyword can now be used at the top level of a module. This means that you can now use await outside of an async function. This is useful for top-level await in modules that are loaded asynchronously, such as modules loaded with dynamic import.
 
@@ -43,7 +45,7 @@ import { doSomethingAsyncronously } from "./module.js";
 const result = await doSomethingAsyncronously();
 ```
 
-### .at() method for arrays
+## .at() method for arrays
 
 This method returns the element at the specified index. If the index is negative, the element is returned from the end of the array.
 
@@ -57,7 +59,7 @@ const element = array.at(2);
 console.log(element); // 3
 ```
 
-### Error cause
+## Error cause
 
 The Error object now has a cause property that can be used to get the original error that caused the current error.
 
@@ -71,7 +73,7 @@ try {
 }
 ```
 
-### Conclusion
+## Conclusion
 
 In my personal opinion the 2022 version was even more exiting then the 2023 version. The top level await and the cause property for errors are both very useful additions to the language. The .at() it's more a nice to have. But I really enjoy writing and reading concise code, so I'm really happy it was added to the language.
 

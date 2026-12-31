@@ -1,4 +1,5 @@
 import { error } from "@sveltejs/kit";
+import { getCover } from "#lib/blog/covers.js";
 import posts from "virtual:blog-posts";
 import type { PageLoad } from "./$types";
 
@@ -9,6 +10,6 @@ export const load: PageLoad = async ({ params }) => {
   // A 404, not a redirect, so a page linking to a draft the map leaves out fails the build
   if (!importPost) error(404, "Not found");
 
-  const Post = await importPost();
-  return { Post: Post.default };
+  const { default: Post, metadata } = await importPost();
+  return { Post, cover: getCover(metadata.mainImage) };
 };
